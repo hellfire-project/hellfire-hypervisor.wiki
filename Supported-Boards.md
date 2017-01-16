@@ -4,7 +4,7 @@ The table below shows the supported boards.
 <table>
   <tbody>
     <tr>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/starter_kit.jpg" width="200"></td>
+      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/starter_kit.jpg" width="180"></td>
       <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/wi-fire.jpg" width="200" ></td>
       <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/curiosity.jpg" width="200" ></td>
     </tr>
