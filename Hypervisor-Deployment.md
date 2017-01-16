@@ -88,7 +88,7 @@ CONFIG_INTERRUPT_REDIRECT_DRV = yes
 Upload the resulting firmware.hex file to the board using the *make load* command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cable to the supported boards.
 
 | Board | Required Cables | Connections |
-|:---------------:|:---------------:|:---------------:|
+|:--------------------------:|:------------------------------:|:----------------------------------:|
 | Microchip PIC32MZ Connectivity Starter Kit | 2 x Standard A to mini B cables. | Connect the cables to connectors J3 (power) and J11 (UART). |
 | Digilent PIC32MZ Chiptkit Wi-Fire | 1 x Standard A to mini B cables. |Connect the cable to connector J1 (power/UART). |
 | Microchip PIC32MZ Curiosity board | 1 x Standard A to mini B cables and 1 x Serial to USB adapter. | Connect the mini B cable connector to J3 (power). Use the USB adapter on the UART pins on MikroBus 1. |
