@@ -1,4 +1,4 @@
-The prplHypervisor configuration is made through readable configuration files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/*<platform_board>*/cfg folder has some configuration file samples. The cfg files are structured in two main groups: **system** and **virtual_machines**. The system group contains system-wide configuration, while the virtual_machines group contains the configuration of each VM. The properties of each group are detailed below.
+<p align="justify"> The prplHypervisor configuration is made through readable configuration files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/&lt;platform_board>/cfg folder has some configuration file samples. The cfg files are structured in two main groups: **system** and **virtual_machines**. The system group contains system-wide configuration, while the virtual_machines group contains the configuration of each VM. The properties of each group are detailed below. </p>
 
 # system group
 
@@ -24,7 +24,7 @@ system = {
 };
 ```
 
-The scheduler_quantum_ms property determines the interval between guest’s context switching in milliseconds. Thus, a value of 10 means that a guest will perform during 10ms before to be preempted. As the pic32mz does not implements the interrupt pass-through feature, timer interrupts cannot be directly handled by the guests. To emulate guest timer interrupts the hypervisor inject virtual interrupts on the guests in intervals of guest_quantum_ms (in miliseconds). 
+<p align="justify"> The scheduler_quantum_ms property determines the interval between guest’s context switching in milliseconds. Thus, a value of 10 means that a guest will perform during 10ms before to be preempted. As the pic32mz does not implements the interrupt pass-through feature, timer interrupts cannot be directly handled by the guests. To emulate guest timer interrupts the hypervisor inject virtual interrupts on the guests in intervals of guest_quantum_ms (in miliseconds). </p>
 
 ## virtual_machines group
 
@@ -46,7 +46,7 @@ fast_interrupts | Array of strings | List of associated interrupts. Allows for t
 
 ## Example of a valid virtual_machine configuration
 
-The blink VM has 32KB of SRAM, 64KB of FLASH access to PORTH and UART2 through virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O and a 4KB page mapped for direct peripheral access on base address 0xbf860000.
+<p align="justify"> The blink VM has 32KB of SRAM, 64KB of FLASH access to PORTH and UART2 through virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O and a 4KB page mapped for direct peripheral access on base address 0xbf860000. </p>
 
 ```
 virtual_machines = ( 
@@ -72,10 +72,10 @@ virtual_machines = (
 
 # *memory_maps* versus *device_mapping*
 
-The property memory_maps is an array of memory addresses and sizes that allows for directly mapped memory areas. It is useful when low virtualization overhead is desired since a guest can have direct access to one or more peripherals. However, it is impossible to separate peripherals that are in the same virtual memory page, like the UARTs in the PIC32MZ. For example, using direct memory mapping is not possible to map UART1 to guest 1 and UART2 to guest 2 and keep them separated. For this case, virtualized I/O is preferable. Use the device_mapping property to allow for guests to have access to specific peripherics. Using device_mapping is possible to map UART1 to guest 1 and UART2 to guest 2 and still keep than completely separated. As the hypervisor knows the space address of each peripheral it can control guests accesses to the hardware. When using virtualized I/O, the guest must use read()/write() hypercalls to access the peripherals. See the Section 7.5 for more details. 
+<p align="justify">The property memory_maps is an array of memory addresses and sizes that allows for directly mapped memory areas. It is useful when low virtualization overhead is desired since a guest can have direct access to one or more peripherals. However, it is impossible to separate peripherals that are in the same virtual memory page, like the UARTs in the PIC32MZ. For example, using direct memory mapping is not possible to map UART1 to guest 1 and UART2 to guest 2 and keep them separated. For this case, virtualized I/O is preferable. Use the device_mapping property to allow for guests to have access to specific peripherics. Using device_mapping is possible to map UART1 to guest 1 and UART2 to guest 2 and still keep than completely separated. As the hypervisor knows the space address of each peripheral it can control guests accesses to the hardware. When using virtualized I/O, the guest must use read()/write() hypercalls to access the peripherals. See the Section 7.5 for more details. </p>
 
 # interrupt_redirect property
 
-The PIC32MZ processor does not implement the interrupt pass-through feature making impossible for a guest to handle an interrupt without hypervisor intervention. The prplHypervisor implements interrupt redirection to the guests using the interrupt_redirect property. The interrupts associated with the guest must be indicated in this property. The hypervisor enables the associated interrupts injecting virtual interrupts into the guests when necessary.
+<p align="justify">The PIC32MZ processor does not implement the interrupt pass-through feature making impossible for a guest to handle an interrupt without hypervisor intervention. The prplHypervisor implements interrupt redirection to the guests using the interrupt_redirect property. The interrupts associated with the guest must be indicated in this property. The hypervisor enables the associated interrupts injecting virtual interrupts into the guests when necessary.</p>
 
-This feature is especially useful when implementing device drivers at guest level since it allows for the guest to receive events generated by hardware controllers. See Section 7.6 for more details. 
+<p align="justify">This feature is especially useful when implementing device drivers at guest level since it allows for the guest to receive events generated by hardware controllers. See Section 7.6 for more details. </p>
