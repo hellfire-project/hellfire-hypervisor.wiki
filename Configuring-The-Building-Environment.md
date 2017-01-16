@@ -26,28 +26,28 @@ The ModemManager software package scans for modems on individual serial ports wh
 sudo apt-get purge modemmanager
 ```
 
-4. Third Party Software and Tools
+If you use modemmanager for other purposes or don't want to uninstall it, skip this step. 
 
-MPLABX IPE already installed (used to flash the bootloader for the first time). You don't need the MPLABX IDE installed, just the IPE;
+# Third Party Software and Tools
 
-Installation Instructions: http://microchip.wikidot.com/ipe:installation
+1) Install MPLABX IPE (used to flash the bootloader for the first time). Installation Instructions: http://microchip.wikidot.com/ipe:installation;
 
-MIPS-MTI toolchain already installed;
+2) Install MIPS-MTI toolchain. Download page: https://community.imgtec.com/developers/mips/tools/codescape-mips-sdk/download-codescape-mips-sdk-essentials/. **Note**: Do not forget to add the toolchain to your system PATH variable;
 
-Download page:
-https://community.imgtec.com/developers/mips/tools/codescape-mips-sdk/download-codescape-mips-sdk-essentials/;
+3) Install git client;
 
-
-	Note: Do not forget to add the toolchain to your system PATH variable. 
-
-git client installed;
-
+```bash
 sudo apt-get install git
+```
 
-Installed srecord software package;
+4) Install srecord software package;
 
+```bash
 sudo apt-get install srecord
+```
 
-libconfig used to read the configuration files;
+5) Install libconfig (used to read the cfg files).
 
+```bash
 sudo apt-get install libconfig-dev
+```
