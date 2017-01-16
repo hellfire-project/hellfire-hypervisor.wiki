@@ -1,17 +1,9 @@
-This document is intended to show how to configure your host environment and deploy the prplHypervisor with virtualized bare-metal applications. The table below shows the supported boards.
+The prplHypervisor&trade; is the industry-first open source hypervisor specifically designed to provide security
+through separation for the billions of embedded connected devices that power the Internet of Things. The MIPS
+M5150 version of the prplHypervisor&trade; implements MIPS VZ extensions to provide a lightweight isolation layer for Microchip Technology’s PIC32MZ microcontrollers. In addition to real-time hardware virtualization, the
+prplHypervisor&trade; provides additional security services including prplPUF&trade; authentication and
+prplSecureInterVM&trade; communications.
 
+The prplHypervisor&trade; features minimal attack surface - less than 7,000 lines of code, limited footprint – 30KB flash, 4K RAM/VM, up to eight isolated domains. Performance tests show negligible overhead for context switching and interVM communications. prplHypervisor&trade;, prplPUF&trade;, and prplSecureInterVM&trade; technologies are part of the prplSecurity&trade; open source framework and are released under prpl Foundation permissive license – see [http://prplfoundation.org/ip-policy.](http://prplfoundation.org/ip-policy.)
 
-<table>
-  <tbody>
-    <tr>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/starter_kit.jpg" width="200"></td>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/wi-fire.jpg" width="200" ></td>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/curiosity.jpg" width="200" ></td>
-    </tr>
-    <tr>
-      <td>Microchip PIC32MZ Embedded Connectivity Starter Kit</td>
-      <td>Digilent PIC32MZ Chipkit Wi-Fire</td>
-      <td>Microchip PIC32MZ Curiosity Board</td>
-    </tr>
-  </tbody>
-</table>
+This document is intended to show how to configure your host environment and deploy the prplHypervisor with virtualized bare-metal applications. 
