@@ -89,14 +89,14 @@ uint32_t getchar(void);
 
 <p align="justify">Some platforms may have a secondary UART port. To select between the available UART ports use the following call:</p>
 
-```
+```C
 int32_t serial_select(uint32_t serial_number);
 ```
 
 Verify the available UART ports on your platform on the following file:
 
 ```
-prplHypervisor/bare-metal-app/platform/&ltspecific platform directory>/include/uart.h
+prplHypervisor/bare-metal-app/platform/<especific platform directory>/include/uart.h
 ```
 
 # Virtualized I/O
