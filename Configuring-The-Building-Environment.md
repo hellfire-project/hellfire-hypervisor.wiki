@@ -1,3 +1,7 @@
+#Configuring The Building Environment
+
+You need to follow the steps ahead to configure your building and deployment environment. 
+
 # Prerequisites
 
 * Ubuntu 14.04 LTS or higher. It should work on Debian as well.
@@ -6,7 +10,7 @@
 
 # Linux Host Packages Requirements
 
-Perform the following commands to install the required packages on Ubuntu 14.04 LTS or superior. 
+Perform the following commands to install the required packages on Ubuntu 14.04 LTS or higher. 
 
 ```bash 
 sudo dpkg --add-architecture i386
