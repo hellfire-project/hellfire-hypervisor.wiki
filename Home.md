@@ -12,4 +12,4 @@ prplSecureInterVM&trade; communications. </p>
 ***
 Table of Contents
 
-1. [Supported Boards][Supported Boards]
+1. [[Supported Boards | https://github.com/prplfoundation/prpl-hypervisor/wiki/Supported-Boards]]
