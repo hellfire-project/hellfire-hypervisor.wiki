@@ -13,3 +13,4 @@ prplSecureInterVM&trade; communications. </p>
 Table of Contents
 
 1. [[Supported Boards | https://github.com/prplfoundation/prpl-hypervisor/wiki/Supported-Boards]]
+2. [[Configuring The Building Environment | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment]]
