@@ -30,10 +30,9 @@ system = {
 | app_name | string | Name of the bare-metal application directory. | Any valid bare-metal app directory name. |
 | os_type | string | Type of the virtualized OS. |  BARE_METAL | 
 | priority | integer | Round-robin scheduler priority. | From 0 to 255. |
-| RAM_size_bytes | string  Size of the VM's SRAM. | MEM_SIZE_32KB, MEM_SIZE_64KB, MEM_SIZE_128KB,
-MEM_SIZE_256KB; |
+| RAM_size_bytes | string | Size of the VM's SRAM. | MEM_SIZE_32KB, MEM_SIZE_64KB, MEM_SIZE_128KB, MEM_SIZE_256KB. |
 | flash_size_bytes | string | Size of the VM's FLASH. | MEM_SIZE_32KB, MEM_SIZE_64KB, MEM_SIZE_128KB, MEM_SIZE_256KB, MEM_SIZE_512KB, MEM_SIZE_1MB. | 
-fast_interrupts | Array of strings | List of associated interrupts. Allows for the hypervisor to fast delivery an interrupt to a VM. |  IRQ_ETH | 
+| fast_interrupts | Array of strings | List of associated interrupts. Allows for the hypervisor to fast delivery an interrupt to a VM. |  IRQ_ETH | 
 | device_mapping |  Array of strings | List of associated devices for virtualized I/O. | PORTA through PORTK, UART1 through UART6, SPI1  through SP6, PM and AD1. | 
 | interrupt_redirect |  Array of strings | List of interrupts to redirect to the guest. | All possible IRQs. For example, IRQ_U2RX. See the complete list in pic32mz.h file. |
 | memory_maps | Array of properties | Indicate the VM's memory mapping. | Not applicable. | 
@@ -42,31 +41,34 @@ fast_interrupts | Array of strings | List of associated interrupts. Allows for t
 
 ## Example of a valid virtual_machine configuration
 
-<p align="justify"> The blink VM has 32KB of SRAM, 64KB of FLASH access to PORTH and UART2 through virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O and a 4KB page mapped for direct peripheral access on base address 0xbf860000. </p>
+<p align="justify"> The ping VM has 32KB of SRAM, 64KB of FLASH access to PORTH and UART2 through virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O and a 4KB page mapped for direct peripheral access on base address 0xbf860000. </p>
 
 ```
-virtual_machines = ( 
-    {
-       app_name = "blink";
-	 os_type = "BARE_METAL";
-       RAM_size_bytes = "MEM_SIZE_32KB";
-       flash_size_bytes = "MEM_SIZE_64KB";
-       device_mapping = [ "PORTH", "UART2"];
-      },
-     {
-          app_name = "pong";
-          os_type = "BARE_METAL";
-          RAM_size_bytes = "MEM_SIZE_32KB";
-          flash_size_bytes = "MEM_SIZE_32KB";
-          device_mapping = [ "UART2"];
-          memory_maps = ({
+virtual_machines = (
+    { 
+        app_name = "ping";
+        os_type = "BARE_METAL";
+        priority = 100;
+        RAM_size_bytes = "MEM_SIZE_32KB";
+        flash_size_bytes = "MEM_SIZE_64KB";
+        device_mapping = [ "UART2", "PORTH" ];
+    },
+    { 
+        app_name = "pong";
+        os_type = "BARE_METAL";
+        priority = 100;
+        RAM_size_bytes = "MEM_SIZE_32KB";
+        flash_size_bytes = "MEM_SIZE_32KB";
+        device_mapping = [ "UART2" ];
+        memory_maps = ({
                base_addr = 0xbf860000;
                page_size = "MEM_SIZE_4KB";
            })
-   });
+    }
+);
 ```
 
-# *memory_maps* versus *device_mapping*
+# memory_maps versus device_mapping
 
 <p align="justify">The property memory_maps is an array of memory addresses and sizes that allows for directly mapped memory areas. It is useful when low virtualization overhead is desired since a guest can have direct access to one or more peripherals. However, it is impossible to separate peripherals that are in the same virtual memory page, like the UARTs in the PIC32MZ. For example, using direct memory mapping is not possible to map UART1 to guest 1 and UART2 to guest 2 and keep them separated. For this case, virtualized I/O is preferable. </p>
 
