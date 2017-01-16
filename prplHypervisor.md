@@ -4,6 +4,6 @@ M5150 version of the prplHypervisor&trade; implements MIPS VZ extensions to prov
 prplHypervisor&trade; provides additional security services including prplPUF&trade; authentication and
 prplSecureInterVM&trade; communications. </p>
 
-<p align="justify">The prplHypervisor&trade; features minimal attack surface - less than 7,000 lines of code, limited footprint – 30KB flash, 4K RAM/VM, up to eight isolated domains. Performance tests show negligible overhead for context switching and interVM communications. prplHypervisor&trade;, prplPUF&trade;, and prplSecureInterVM&trade; technologies are part of the prplSecurity&trade; open source framework and are released under prpl Foundation permissive license – see [http://prplfoundation.org/ip-policy.](http://prplfoundation.org/ip-policy.)</p>
+<p align="justify">The prplHypervisor&trade; features minimal attack surface - less than 7,000 lines of code, limited footprint – 30KB flash, 4K RAM/VM, up to eight isolated domains. Performance tests show negligible overhead for context switching and interVM communications. prplHypervisor&trade;, prplPUF&trade;, and prplSecureInterVM&trade; technologies are part of the prplSecurity&trade; open source framework and are released under prpl Foundation permissive license – see <a href=http://prplfoundation.org/ip-policy>http://prplfoundation.org/ip-policy</a>.</p>
 
 <p align="justify">This document is intended to show how to configure your host environment and deploy the prplHypervisor with virtualized bare-metal applications. </p>
