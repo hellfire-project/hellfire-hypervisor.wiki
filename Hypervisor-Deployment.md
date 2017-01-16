@@ -78,27 +78,20 @@ CONFIG_VIRTUAL_IO_DRV = yes
 CONFIG_INTERRUPT_REDIRECT_DRV = yes
 ```
 
-5.4 Uploading the firmware
+# Uploading the firmware
 
-Upload the resulting firmware.hex file to the board using the make load command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cable to the supported boards.
+Upload the resulting firmware.hex file to the board using the *make load* command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cable to the supported boards.
 
-Board
-Required Cables
-Connections
-Microchip PIC32MZ Connectivity Starter Kit
-2 x Standard A to mini B cables.
+| Board | Required Cables | Connections |
+|:---------------:|:---------------:|:---------------:|
+| Microchip PIC32MZ Connectivity Starter Kit | 2 x Standard A to mini B cables. | Connect the cables to connectors J3 (power) and J11 (UART). |
+| Digilent PIC32MZ Chiptkit Wi-Fire | 1 x Standard A to mini B cables. |Connect the cable to connector J1 (power/UART). |
+| Microchip PIC32MZ Curiosity board | 1 x Standard A to mini B cables and 1 x Serial to USB adapter. | Connect the mini B cable connector to J3 (power). Use the USB adapter on the UART pins on MikroBus 1. |
 
-Connect the cables to connectors J3 (power) and J11 (UART).
-Digilent PIC32MZ Chiptkit Wi-Fire
-1 x Standard A to mini B cables.
-Connect the cable to connector J1 (power/UART).
-Microchip PIC32MZ Curiosity board
-1 x Standard A to mini B cables.
-1 x Serial to USB adapter. 
-Connect the mini B cable connector to J3 (power). Use the USB adapter on the UART pins on MikroBus 1.
 
-Expected make load command output.
+Expected *make load* command output.
 
+```bash
 ~/prplHypervisor/platform/pic32mz_starter_kit$: make load
 
 stty 115200 raw cs8 -hupcl -parenb -crtscts clocal cread ignpar ignbrk -ixon -ixoff -ixany -brkint -icrnl -imaxbel -opost -onlcr -isig -icanon -iexten -echo -echoe -echok -echoctl -echoke -F /dev/ttyACM0
@@ -116,5 +109,6 @@ Data: 131072 bytes
 Erase: done
 Program flash: ################################# done
 Program rate: 6600 bytes per second
+```
 
 During power on, the bootloader will wait for 3 seconds before automatically loading the application. During this time, it is possible to flash a new firmware. Thus, before try to upload the firmware, press the reset button on your board and wait the blinking led. 
