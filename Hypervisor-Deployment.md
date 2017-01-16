@@ -16,7 +16,7 @@ git checkout master
 
 # Flashing the bootloader
 
-Use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the prpl-hypervisor/bin directory. The available bootloaders are:
+<p align="justify">The prplHypervisor&trade; requires a bootloader to pre-configure and upload the hypervisor's binaries to the board. Thus, use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the prpl-hypervisor/bin folder. The available bootloaders are: </p>
 
 * Microchip_Curiosity_UART.hex (Microchip PIC32MZ Curiosity board);
 * Microchip_Eth_Starter_Kit_UART.hex (Microchip PIC32MZ Embedded Connectivity Starter Kit);
@@ -24,18 +24,20 @@ Use the MPLABX IPE to flash the corresponding bootloader to your board. The boot
 
 These bootloaders were generated from the project https://github.com/chipKIT32/PIC32-avrdude-bootloader.
 
-Connect the board to your host computer using a standard A to mini B cable. Use the mini B debugger connector on the board. After flashed, the LED1 will keep blinking showing the that the bootloader is ready to upload the hypervisor. 
+<p align="justify">Connect the board to your host computer using a standard A to mini B cable. Use the mini B debugger connector on the board. After flashed, the LED1 will keep blinking showing the that the bootloader is ready to upload the hypervisor. </p>
+
+**Note**: You need to flash the bootloader only once. 
 
 
 # Compiling the prplHypervisor
 
-From the folder prpl-hypervisor created on *git clone command*, go to the platform corresponding of your board.  The available platforms (folders) are: 
+<p align="justify">From the folder prpl-hypervisor created on <i>git clone</i> command, go to the platform corresponding of your board.  The available platforms (folders) are: </p>
 
 * platform/pic32mz_starter_kit;
 * platform/pic32mz_chipkit_Wifire, and;
 * platform/pic32mz_curiosity.
 
-On the chosen folder, use the make command to compile the hypervisor with its default configuration using the MIPS-MTI toolchain. This process will generate the firmware.hex file. This file contains the hypervisor and guests. Example:
+<p align="justify">On the chosen folder, use the make command to compile the hypervisor with its default configuration using the MIPS-MTI toolchain. This process will generate the firmware.hex file. This file contains the hypervisor and guests. Example:</p>
 
 ```
 ~/prplHypervisor/platform/pic32mz_starter_kit$: make
@@ -66,7 +68,7 @@ make[1]: Saindo do diretório `/home/moratelli/hyper/prpl-hypervisor/bare-metal-
 32768 bytes (33 kB) copiados, 0,000245427 s, 134 MB/s
 ```
 
-**Note**: See the main Makefile in your platform directory. You may want to modify the input configuration file (CFG_FILE), CROSS_COMPILER or the optional features. Example:
+<p align="justify"><b>Note</b>: See the main Makefile in your platform directory. You may want to modify the input configuration file (CFG_FILE), CROSS_COMPILER or the optional features. Example:</p>
 
 ```make
 #Input CFG file for VMs configuration
@@ -85,10 +87,10 @@ CONFIG_INTERRUPT_REDIRECT_DRV = yes
 
 # Uploading the firmware
 
-Upload the resulting firmware.hex file to the board using the *make load* command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cable to the supported boards.
+<p align="justify">Upload the resulting firmware.hex file to the board using the *make load* command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cable to the supported boards.</p>
 
 | Board | Required Cables | Connections |
-|:--------------------------:|:------------------------------:|:----------------------------------:|
+|--------------------------|------------------------------|----------------------------------|
 | Microchip PIC32MZ Connectivity Starter Kit | 2 x Standard A to mini B cables. | Connect the cables to connectors J3 (power) and J11 (UART). |
 | Digilent PIC32MZ Chiptkit Wi-Fire | 1 x Standard A to mini B cables. |Connect the cable to connector J1 (power/UART). |
 | Microchip PIC32MZ Curiosity board | 1 x Standard A to mini B cables and 1 x Serial to USB adapter. | Connect the mini B cable connector to J3 (power). Use the USB adapter on the UART pins on MikroBus 1. |
@@ -116,12 +118,12 @@ Program flash: ################################# done
 Program rate: 6600 bytes per second
 ```
 
-During power on, the bootloader will wait for 3 seconds before automatically loading the application. During this time, it is possible to flash a new firmware. Thus, before try to upload the firmware, press the reset button on your board and wait the blinking led. 
+<p align="justify">During power on, the bootloader will wait for 3 seconds before automatically loading the application. During this time, it is possible to flash a new firmware. Thus, before try to upload the firmware, press the reset button on your board and wait the blinking led. </p>
 
 
 # Serial output
 
-You can make a *cat* command to the corresponding serial port see the application’s output. The expected output the default hypervisor configuration is listed below. The default configuration generates the ping-pong application.
+<p align="justify">You can make a <i>cat</i> command to the corresponding serial port see the application’s output. The expected output the default hypervisor configuration is listed below. The default configuration generates the ping-pong application.</p>
 
 ```
 ===========================================================
