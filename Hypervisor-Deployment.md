@@ -6,12 +6,17 @@ Clone the git repository of the prplHypervisor and make sure that you are at the
 
 ```bash
 git clone https://github.com/prplfoundation/prpl-hypervisor
+```
+
+The prpl-hypervisor folder should be created. In that folder, checkout the master branch. 
+
+```bash
 git checkout master
 ```
 
 # Flashing the bootloader
 
-Use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the prplHypervisor/bin directory. The available bootloaders are:
+Use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the prpl-hypervisor/bin directory. The available bootloaders are:
 
 * Microchip_Curiosity_UART.hex (Microchip PIC32MZ Curiosity board);
 * Microchip_Eth_Starter_Kit_UART.hex (Microchip PIC32MZ Embedded Connectivity Starter Kit);
@@ -24,7 +29,7 @@ Connect the board to your host computer using a standard A to mini B cable. Use 
 
 # Compiling the prplHypervisor
 
-From the folder prplHypervisor created by the git clone on step 5, go to the platform directory platform corresponding to your board. The available platforms (folders) are:
+From the folder prpl-hypervisor created on *git clone command*, go to the platform corresponding of your board.  The available platforms (folders) are: 
 
 * platform/pic32mz_starter_kit;
 * platform/pic32mz_chipkit_Wifire, and;
@@ -61,7 +66,7 @@ make[1]: Saindo do diretório `/home/moratelli/hyper/prpl-hypervisor/bare-metal-
 32768 bytes (33 kB) copiados, 0,000245427 s, 134 MB/s
 ```
 
-Note: See the main Makefile in your platform directory. You may want to modify the input configuration file (CFG_FILE), CROSS_COMPILER or the optional features. Example:
+**Note**: See the main Makefile in your platform directory. You may want to modify the input configuration file (CFG_FILE), CROSS_COMPILER or the optional features. Example:
 
 ```make
 #Input CFG file for VMs configuration
