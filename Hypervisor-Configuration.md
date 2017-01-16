@@ -1,19 +1,16 @@
-<p align="justify"> The prplHypervisor configuration is made through readable configuration files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/&lt;platform_board>/cfg folder has some configuration file samples. The cfg files are structured in two main groups: **system** and **virtual_machines**. The system group contains system-wide configuration, while the virtual_machines group contains the configuration of each VM. The properties of each group are detailed below. </p>
+<p align="justify"> The prplHypervisor configuration is made through readable configuration files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/&lt;platform_board>/cfg folder has some configuration file samples. The cfg files are structured in two main groups: <b>system</b> and <b>virtual_machines</b>. The system group contains system-wide configuration, while the virtual_machines group contains the configuration of each VM. The properties of each group are detailed below. </p>
 
-# system group
+# System Group Properties Description
 
-System group properties description.
 
 | Propriety | Type | Description | Valid Range |
-|:-----------------:|:--------------:|:----------------------------------------:|:----------------------------------------:|
-| debug | Array of strings | | Optional list of defines for output messages for debug purposes. | WARNINGS, INFOS, and ERRORS. |
+|-----------------|--------------|----------------------------------------|----------------------------------------|
+| debug | Array of strings | Optional list of defines for output messages for debug purposes. | WARNINGS, INFOS, and ERRORS. |
 | uart_speed | integer |  Console UART baudrate. | 115200, 57600 and 9600. Other baud rates may be used. |
 | scheduler_quantum_ms | integer | Timer interval in milliseconds for the hypervisor scheduler timer. | Positive integers.| 
 | guest_quantum_ms | integer | Interval in milliseconds for the virtual timer interrupt injection on guests. | Positive integers greater than or iqual to 3. |
 
 ## Example of a valid system configuration
-
-Description of the system group properties.
 
 ```
 system = {
@@ -26,12 +23,10 @@ system = {
 
 <p align="justify"> The scheduler_quantum_ms property determines the interval between guest’s context switching in milliseconds. Thus, a value of 10 means that a guest will perform during 10ms before to be preempted. As the pic32mz does not implements the interrupt pass-through feature, timer interrupts cannot be directly handled by the guests. To emulate guest timer interrupts the hypervisor inject virtual interrupts on the guests in intervals of guest_quantum_ms (in miliseconds). </p>
 
-## virtual_machines group
-
-Description of the virtual_machines group properties.
+## Virtual Machines Group Properties Description
 
 | Property | Type | Description | Valid Range 
-|:-----------------:|:--------------:|:----------------------------------------:|:----------------------------------------:|
+|-----------------|--------------|----------------------------------------|----------------------------------------|
 | app_name | string | Name of the bare-metal application directory. | Any valid bare-metal app directory name. |
 | os_type | string | Type of the virtualized OS. |  BARE_METAL | 
 | RAM_size_bytes | string  Size of the VM's SRAM. | MEM_SIZE_32KB, MEM_SIZE_64KB, MEM_SIZE_128KB,
@@ -72,7 +67,9 @@ virtual_machines = (
 
 # *memory_maps* versus *device_mapping*
 
-<p align="justify">The property memory_maps is an array of memory addresses and sizes that allows for directly mapped memory areas. It is useful when low virtualization overhead is desired since a guest can have direct access to one or more peripherals. However, it is impossible to separate peripherals that are in the same virtual memory page, like the UARTs in the PIC32MZ. For example, using direct memory mapping is not possible to map UART1 to guest 1 and UART2 to guest 2 and keep them separated. For this case, virtualized I/O is preferable. Use the device_mapping property to allow for guests to have access to specific peripherics. Using device_mapping is possible to map UART1 to guest 1 and UART2 to guest 2 and still keep than completely separated. As the hypervisor knows the space address of each peripheral it can control guests accesses to the hardware. When using virtualized I/O, the guest must use read()/write() hypercalls to access the peripherals. See the Section 7.5 for more details. </p>
+<p align="justify">The property memory_maps is an array of memory addresses and sizes that allows for directly mapped memory areas. It is useful when low virtualization overhead is desired since a guest can have direct access to one or more peripherals. However, it is impossible to separate peripherals that are in the same virtual memory page, like the UARTs in the PIC32MZ. For example, using direct memory mapping is not possible to map UART1 to guest 1 and UART2 to guest 2 and keep them separated. For this case, virtualized I/O is preferable. </p>
+
+<p align="justify">Use the device_mapping property to allow for guests to have access to specific peripherics. Using device_mapping is possible to map UART1 to guest 1 and UART2 to guest 2 and still keep than completely separated. As the hypervisor knows the space address of each peripheral it can control guests accesses to the hardware. When using virtualized I/O, the guest must use read()/write() hypercalls to access the peripherals. Put referece here!. </p>
 
 # interrupt_redirect property
 
