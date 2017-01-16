@@ -1,5 +1,3 @@
-#Configuring The Building Environment
-
 You need to follow the steps ahead to configure your building and deployment environment. 
 
 # Prerequisites
