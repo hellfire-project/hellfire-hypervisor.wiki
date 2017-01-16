@@ -37,7 +37,7 @@ From the folder prpl-hypervisor created on *git clone command*, go to the platfo
 
 On the chosen folder, use the make command to compile the hypervisor with its default configuration using the MIPS-MTI toolchain. This process will generate the firmware.hex file. This file contains the hypervisor and guests. Example:
 
-```bash
+```
 ~/prplHypervisor/platform/pic32mz_starter_kit$: make
 gcc -o genconf cfg_reader/genconf.c -lconfig
 #execute first and exit in case of errors
@@ -96,7 +96,7 @@ Upload the resulting firmware.hex file to the board using the *make load* comman
 
 Expected *make load* command output.
 
-```bash
+```
 ~/prplHypervisor/platform/pic32mz_starter_kit$: make load
 
 stty 115200 raw cs8 -hupcl -parenb -crtscts clocal cread ignpar ignbrk -ixon -ixoff -ixany -brkint -icrnl -imaxbel -opost -onlcr -isig -icanon -iexten -echo -echoe -echok -echoctl -echoke -F /dev/ttyACM0
@@ -117,3 +117,48 @@ Program rate: 6600 bytes per second
 ```
 
 During power on, the bootloader will wait for 3 seconds before automatically loading the application. During this time, it is possible to flash a new firmware. Thus, before try to upload the firmware, press the reset button on your board and wait the blinking led. 
+
+
+# Serial output
+
+You can make a *cat* command to the corresponding serial port see the application’s output. The expected output the default hypervisor configuration is listed below. The default configuration generates the ping-pong application.
+
+```
+===========================================================
+prplHypervsior v0.11.112 (ge35a934) [Oct 13 2016, 20:26:29]
+Copyright (c) 2016, prpl Foundation
+===========================================================
+CPU ID:        M5150
+ARCH:          Microchip Starter Kit
+SYSCLK:        200MHz
+Heap Size:     29Kbytes
+Scheduler      5ms
+VMs:           2
+
+Initializing Virtual Machines.
+Configuring ping VM starting at 0x80008000 RAM address.
+Configuring pong VM starting at 0x80010000 RAM address.
+PIC32mz in Vectored Interrupt Mode.
+Inter-VM communication hypercalls registered.
+Software reset interrupt (SW1) registered at offset 0x220.
+Initializing USB device in Host mode.
+USB interrupt vector at 0x240
+Device mapping hypercalls registered.
+Ethernet PHY at 0
+Ethernet interface en0: interrupt 153, MAC address d8:80:39:75:a6:1a
+Ethernet device is a SMSC LAN8740A
+CP0 Timer interrupt registered at 0x260.
+ping VM ID 1
+Target VCPU not
+pong VM ID 2 initialized.
+pong VM: message from VM ID 1: "ping? 5" (8 bytes)
+ping VM: message from VM ID 2: "pong!" (6 bytes)
+pong VM: message from VM ID 1: "ping? 20" (9 bytes)
+ping VM: message from VM ID 2: "pong!" (6 bytes)
+pong VM: message from VM ID 1: "ping? 35" (9 bytes)
+ping VM: message from VM ID 2: "pong!" (6 bytes)
+pong VM: message from VM ID 1: "ping? 50" (9 bytes)
+ping VM: message from VM ID 2: "pong!" (6 bytes)
+pong VM: message from VM ID 1: "ping? 65" (9 bytes)
+...
+```
