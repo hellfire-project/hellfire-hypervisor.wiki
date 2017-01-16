@@ -7,14 +7,14 @@
 CFG_FILE = cfg/sample-1VM.cfg
 ```
 
-<p align="justify">The easiest way to implement a new bare-metal app is to copy the directory of an existing application, for example blink, to a new directory and modify the implementation. Additionally, to compile different combinations of applications see the explanation [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration]].
+<p align="justify">The easiest way to implement a new bare-metal app is to copy the directory of an existing application, for example blink, to a new directory and modify the implementation. Additionally, to compile different combinations of applications see the explanation [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration]]. </p>
+
 
 # Timer
 
+<p align="justify">The hypervisor scheduler quantum can be configured in scheduler_quantum_ms property (see [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration#system-group-properties-description]]). Thus, each VM will perform for scheduler_quantum_ms milliseconds before it is preempted. During its execution, the guest will receive timer interrupts each millisecond. To handle the timer interrupts, the guest must register an interrupt handler calling:</p>
 
-<p align="justify">The hypervisor scheduler quantum can be configured in scheduler_quantum_ms property (see section 6.1). Thus, each VM will perform for scheduler_quantum_ms milliseconds before it is preempted. During its execution, the guest will receive timer interrupts each millisecond. To handle the timer interrupts, the guest must register an interrupt handler calling:</p>
-
-```
+```C
 interrupt_register(irq_timer, GUEST_TIMER_INT);
 ```
 
@@ -42,7 +42,7 @@ uint32_t SendMessage(uint32_t target, char* buffer, uint32_t size);
  
 <p align="justify">If non-blocking receive is desired, use block equal to zero when calling ReceiveMessage(), otherwise, it will block the application until a message is received.</p>
 
-<p align="justify">The application Ping-Pong is an example of inter-VM communication. A message is sent from ping (VM ID 1) to pong (VM ID 2) and back. A cfg file is provided with a configuration sample for inter-VM communication. The cfg file can be found at prplHypervisor/platform/cfg/sample_2VMs.cfg. To compile the Ping-Pong example, it is needed to adjust the CFG_FILE variable in the platform Makefile to: </p>
+<p align="justify">The application Ping-Pong is an example of inter-VM communication. A message is sent from ping (VM ID 1) to pong (VM ID 2) and back. A cfg file is provided with a configuration sample for inter-VM communication. The cfg file can be found at prplHypervisor/platform/&ltplatform_board>/cfg/ping-pong-sample.cfg. To compile the Ping-Pong example, it is needed to adjust the CFG_FILE variable in the platform Makefile to: </p>
 
 ```
 #Input CFG file for VMs configuration
@@ -51,8 +51,9 @@ CFG_FILE = ../samples_cfg/sample-2VMs.cfg
 
 # Unix-like API
 
-The bare-metal application's execution environment supports a minimal Unix-like API. The available functions are listed below:
+<p align="justify">The bare-metal application's execution environment supports a minimal Unix-like API. The available functions are listed below: </p>
 
+```C
 int8_t *strcpy(int8_t *dst, const int8_t *src);
 int8_t *strncpy(int8_t *s1, int8_t *s2, int32_t n);
 int8_t *strcat(int8_t *dst, const int8_t *src);
@@ -82,42 +83,47 @@ int sprintf(int8_t *out, const int8_t *fmt, ...);
 void udelay(uint32_t usec);
 void putchar(int32_t value);
 uint32_t getchar(void);
+```
 
+# UART access
 
-7.4 UART access
+<p align="justify">Some platforms may have a secondary UART port. To select between the available UART ports use the following call:</p>
 
-Some platforms may have a secondary UART port. To select between the available UART ports use the following call:
-
+```
 int32_t serial_select(uint32_t serial_number);
+```
 
 Verify the available UART ports on your platform on the following file:
 
-prplHypervisor/bare-metal-app/platform/<specific platform directory>/include/uart.h
+```
+prplHypervisor/bare-metal-app/platform/&ltspecific platform directory>/include/uart.h
+```
 
-7.5 Virtualized I/O
+# Virtualized I/O
 
-For a complete guest memory space separation use the property device_mapping to describe which peripherals the guest can access through virtualized I/O. On the guest, use read()/write() calls for peripheral access.
+<p align="justify">For a complete guest memory space separation use the property device_mapping to describe which peripherals the guest can access through virtualized I/O. On the guest, use read()/write() calls for peripheral access.</p>
 
 For example:
 
+```C
 uint32_t v;
-
 write(TRISHCLR, 1);
-
 v = read(LATD);
+```
 
-7.6 Implementing device drivers at guest level
+# Implementing device drivers at guest level
 
-Some hypervisor features are useful when implementing device drivers at guest level. Combining device_mapping and interrupt_redirect properties it is possible to keep a complete isolation between guests but still allowing for them to have access to hardware controllers. 
+<p align="justify">Some hypervisor features are useful when implementing device drivers at guest level. Combining device_mapping and interrupt_redirect properties it is possible to keep a complete isolation between guests but still allowing for them to have access to hardware controllers. </p>
 
-Use the interrupt_redirect to redirect hardware interrupt events to guests. On the guest, it must to register an interrupt handler to deal with the event, also called virtual interrupt. Once an interrupt is handled by the hypervisor, it disables it (cleaning the IEC bit) and inject a virtual interrupt to the guest. In order to receive further interrupts, the guest must re-enable the interrupt calling the hypercall reenable_interrupt(). 
+<p align="justify">Use the interrupt_redirect to redirect hardware interrupt events to guests. On the guest, it must to register an interrupt handler to deal with the event, also called virtual interrupt. Once an interrupt is handled by the hypervisor, it disables it (cleaning the IEC bit) and inject a virtual interrupt to the guest. In order to receive further interrupts, the guest must re-enable the interrupt calling the hypercall reenable_interrupt(). </p>
 
-The bare-metal application int_redirect implements an example of an UART driver that receives interrupts when characters are ready to be read from the input. Additionally, this driver uses device_mapping property for a complete isolation between guests. The redirection.cfg file has the setup configuration and the redirection.c on the int_redirection application directory has the instructions to use it. 
+<p align="justify">The bare-metal application int_redirect implements an example of an UART driver that receives interrupts when characters are ready to be read from the input. Additionally, this driver uses device_mapping property for a complete isolation between guests. The redirection.cfg file has the setup configuration and the redirection.c on the int_redirection application directory has the instructions to use it. </p>
 
-7.7 Available hypercalls
+# Available hypercalls
 
 This is the list of all hypercalls available to the guests. 
 
+```C
 /* Read from privileged address  */
 int32_t read(uint32_t addr);
 
@@ -153,5 +159,8 @@ int32_t usb_polling()
  
 /* USB send data  */
 int32_t usb_send(uint8_t *msg, uint32_t size)
+
 /* Re-enable an interrupt */
 int32_t reenable_interrupt(uint32_t irq);
+```
+
