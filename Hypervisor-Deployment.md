@@ -24,7 +24,7 @@ git checkout master
 
 These bootloaders were generated from the project https://github.com/chipKIT32/PIC32-avrdude-bootloader.
 
-<p align="justify">Connect the board to your host computer using a standard A to mini B cable. Use the mini B debugger connector on the board. After flashed, the LED1 will keep blinking showing the that the bootloader is ready to upload the hypervisor. </p>
+<p align="justify">Connect the board to your host computer using a standard A to mini B cable. Use the mini B debugger connector on the board. After flashed, the a LED on your board will keep blinking showing the that the bootloader is ready to upload the hypervisor. </p>
 
 **Note**: You only need to flash the bootloader once. 
 
