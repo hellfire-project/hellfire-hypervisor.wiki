@@ -1,4 +1,4 @@
-Before compiling the prplHypervisor&trade; for the first time, you need to setup a building environment on your host machine. I install script will automatize the most of the steps. Around 900MB will be downloaded. 
+<p align="justify"> Before compiling the prplHypervisor&trade; for the first time, you need to setup a building environment on your host machine. I install script will automatize the most of the steps. Around 900MB will be downloaded. </p>
 
 # Prerequisites
 
@@ -28,7 +28,7 @@ Before compiling the prplHypervisor&trade; for the first time, you need to setup
 
 # Running The Install Script
 
-Install the git client
+Install the git client.
 
 ```bash
 sudo apt-get install git
@@ -43,9 +43,10 @@ git clone https://github.com/prplfoundation/prpl-hypervisor
 <p align="justify">The git clone command will create a prpl-hypervisor folder. Now, you can perform the install-tools.sh script. This script will download and install the packages and tools needed to compile the prpl-hypervisor. You can find the install-tools.sh in the <i>prpl-hypervisor/bin</i> folder.</p>
 
 ```
+chmod +x prpl-hypervisor/bin/install-tools.sh
 sudo prpl-hypervisor/bin/install-tools.sh
 ```
 
 Follow the instruction on the screen. You will need to restart your computer after the installation.
 
-If you have any problem with the install-tools.sh, please, install the tools and packages manually following the steps [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+If you have any problem with the *install-tools.sh*, please, install the tools and packages manually following the steps [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
