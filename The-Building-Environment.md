@@ -40,7 +40,7 @@ Clone the prplHypervisor&trade; repository.
 git clone https://github.com/prplfoundation/prpl-hypervisor
 ```
 
-<p align="justify">The git clone command will create a prpl-hypervisor folder. Now, you can perform the install-tools.sh script. This script will download and install the packages and tools needed to compile the prpl-hypervisor. You can find the install-tools.sh in the <i>prpl-hypervisor/bin</i> folder.</p>
+<p align="justify">The git clone command will create a prpl-hypervisor folder. Now, you can perform the install-tools.sh script. This script will download and install the packages and tools needed to compile the prpl-hypervisor. You can find the install-tools.sh script in the <i>prpl-hypervisor/bin</i> folder.</p>
 
 ```
 chmod +x prpl-hypervisor/bin/install-tools.sh
@@ -49,4 +49,4 @@ sudo prpl-hypervisor/bin/install-tools.sh
 
 Follow the instruction on the screen. You will need to restart your computer after the installation.
 
-If you have any problem with the *install-tools.sh*, please, install the tools and packages manually following the steps [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+If you have any problem with the *install-tools.sh* script, please, install the tools and packages manually following the steps [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
