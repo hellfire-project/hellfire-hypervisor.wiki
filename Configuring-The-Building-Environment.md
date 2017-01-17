@@ -34,7 +34,7 @@ If you use modemmanager for other purposes or don't want to uninstall it, skip t
 
 1) Install MPLABX IPE (used to flash the bootloader for the first time). Installation Instructions: http://microchip.wikidot.com/ipe:installation;
 
-2) Install MTI Bare Metal toolchain. Download page: https://community.imgtec.com/developers/mips/tools/codescape-mips-sdk/download-codescape-mips-sdk-essentials/. Look for the files "Linux x86 MTI Bare Metal 2016.05-03 (297MB)" or "Linux x64 MTI Bare Metal 2016.05-03 (306MB)" depending on your system. **Note**: Do not forget to add the toolchain to your system PATH variable;
+2) Install the MTI Bare Metal toolchain. Download page: https://community.imgtec.com/developers/mips/tools/codescape-mips-sdk/download-codescape-mips-sdk-essentials/. Look for the files "Linux x86 MTI Bare Metal 2016.05-03 (297MB)" or "Linux x64 MTI Bare Metal 2016.05-03 (306MB)" depending on your system. **Note**: Do not forget to add the toolchain to your system PATH variable;
 
 3) Install git client;
 
@@ -42,7 +42,7 @@ If you use modemmanager for other purposes or don't want to uninstall it, skip t
 sudo apt-get install git
 ```
 
-4) Install srecord software package;
+4) Install the srecord software package;
 
 ```bash
 sudo apt-get install srecord
