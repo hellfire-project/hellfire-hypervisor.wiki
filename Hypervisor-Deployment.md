@@ -118,7 +118,7 @@ Program flash: ################################# done
 Program rate: 6600 bytes per second
 ```
 
-<p align="justify">During power on, the bootloader will wait for 3 seconds before automatically loading the application. During this time, it is possible to flash a new firmware. Thus, before try to upload the firmware, press the reset button on your board and wait the blinking led. </p>
+<p align="justify">During power on, the bootloader will wait for 3 seconds before automatically loading the application. During this time, it is possible to flash a new firmware. Thus, before trying to upload a new firmware, press the reset button on your board and wait for the blinking led. </p>
 
 
 # Serial output
