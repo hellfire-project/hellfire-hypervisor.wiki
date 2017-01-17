@@ -2,7 +2,7 @@ This section shows how to obtain the prplHypervisor and deploy it on a board.
 
 # Obtaining the prplHypervisor sources
 
-Clone the git repository of the prplHypervisor and make sure that you are at the master branch:
+If you still don't have a clone fo the prplHypervisor&trade; repository, please, clone the repository and make sure that you are at the master branch:
 
 ```bash
 git clone https://github.com/prplfoundation/prpl-hypervisor
