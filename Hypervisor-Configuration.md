@@ -26,7 +26,7 @@ system = {
 # Description of Virtual Machines Group
 
 | Property | Type | Description | Valid Range 
-|-----------------|--------------|----------------------------------------|----------------------------------------|
+|-------------|--------------|----------------------------------------|-----------------------------|
 | app_name | string | Name of the bare-metal application directory. | Any valid bare-metal app directory name. |
 | os_type | string | Type of the virtualized OS. |  BARE_METAL | 
 | priority | integer | Round-robin scheduler priority. | From 0 to 255. |
