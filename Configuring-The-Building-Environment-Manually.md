@@ -1,11 +1,5 @@
 You need to follow the steps below to configure your building and deployment environment. 
 
-# Prerequisites
-
-* Ubuntu 14.04 LTS or higher. It should work on Debian as well.
-* A PIC32MZ supported board, see [[Supported Boards | https://github.com/prplfoundation/prpl-hypervisor/wiki/Supported-Boards]]. 
-* Cables for the corresponding board. 
-
 # Linux Host Package Requirements
 
 Perform the following commands to install the required packages on Ubuntu 14.04 LTS or higher. 
