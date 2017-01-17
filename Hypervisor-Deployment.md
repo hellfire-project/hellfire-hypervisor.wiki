@@ -123,7 +123,7 @@ Program rate: 6600 bytes per second
 
 # Serial output
 
-<p align="justify">You can make a <i>cat</i> command to the corresponding serial port see the application’s output. The expected output the default hypervisor configuration is listed below. The default configuration generates the ping-pong application.</p>
+<p align="justify">You can make a <i>cat</i> command to the corresponding serial port to see the application’s output. The expected output of the default hypervisor configuration is listed below. The default configuration generates the ping-pong application.</p>
 
 ```
 ===========================================================
