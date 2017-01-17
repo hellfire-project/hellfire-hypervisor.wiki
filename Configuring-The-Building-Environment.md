@@ -20,9 +20,9 @@ sudo apt-get install libX11-dev:i386
 sudo apt-get install libXext-dev:i386 
 ```
 
-## Remove ModemManager Software Package (optional)
+## Remove The ModemManager Software Package (optional)
 
-The ModemManager software package scans for modems on individual serial ports when they are plugged, e.g. ttyACMx ports. This keeps the port busy for several seconds. To avoid this inconvenience, uninstall it from your system:
+The ModemManager software package scans for modems on individual serial ports when they are plugged in, e.g., to ttyACMx ports. This keeps the port busy for several seconds. To avoid this inconvenience, uninstall it from your system:
 
 ```bash
 sudo apt-get purge modemmanager
