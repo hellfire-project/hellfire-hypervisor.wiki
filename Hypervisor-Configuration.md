@@ -41,7 +41,7 @@ system = {
 
 ## Example of a valid virtual_machine configuration
 
-<p align="justify"> The ping VM has 32KB of SRAM, 64KB of FLASH access to PORTH and UART2 through virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O and a 4KB page mapped for direct peripheral access on base address 0xbf860000. </p>
+<p align="justify"> The ping VM has 32KB of SRAM, 64KB of FLASH access to PORTH, and UART2 through virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O and a 4KB page mapped for direct peripheral access on base address 0xbf860000. </p>
 
 ```
 virtual_machines = (
