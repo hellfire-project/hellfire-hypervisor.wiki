@@ -37,7 +37,7 @@ These bootloaders were generated from the project https://github.com/chipKIT32/P
 * platform/pic32mz_chipkit_Wifire, and;
 * platform/pic32mz_curiosity.
 
-<p align="justify">On the chosen folder, use the make command to compile the hypervisor with its default configuration using the MIPS-MTI toolchain. This process will generate the firmware.hex file. This file contains the hypervisor and guests. Example:</p>
+<p align="justify">In the chosen folder, use the make command to compile the hypervisor with its default configuration, using the MIPS-MTI toolchain. This process will generate the firmware.hex file. This file contains the hypervisor and guests. Example:</p>
 
 ```
 ~/prplHypervisor/platform/pic32mz_starter_kit$: make
