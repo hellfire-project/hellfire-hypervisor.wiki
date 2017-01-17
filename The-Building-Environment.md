@@ -26,3 +26,22 @@ Before compiling the prplHypervisor&trade; for the first time, you need to setup
 * Codescape GNU Tools Package 2016.05-03 for MIPS MTI Bare Metal x86_64;
 * MPLABX IPE.
 
+# Running The Install Script
+
+Install the git client
+
+```bash
+sudo apt-get install git
+```
+
+Clone the prplHypervisor&trade; repository.
+
+```bash
+git clone https://github.com/prplfoundation/prpl-hypervisor
+```
+
+The git clone command will create a prpl-hypervisor folder. Now, you can perform the install-tools.sh script. This script will download and install the packages and tools needed to compile the prpl-hypervisor. You can find the install-tools.sh in the *prpl-hypervisor/bin* folder.
+
+```
+sudo prpl-hypervisor/bin/install-tools.sh
+```
