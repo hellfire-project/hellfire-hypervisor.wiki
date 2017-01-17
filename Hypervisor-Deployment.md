@@ -26,7 +26,7 @@ These bootloaders were generated from the project https://github.com/chipKIT32/P
 
 <p align="justify">Connect the board to your host computer using a standard A to mini B cable. Use the mini B debugger connector on the board. After flashed, the LED1 will keep blinking showing the that the bootloader is ready to upload the hypervisor. </p>
 
-**Note**: You need to flash the bootloader only once. 
+**Note**: You only need to flash the bootloader once. 
 
 
 # Compiling the prplHypervisor
