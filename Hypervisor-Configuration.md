@@ -1,6 +1,6 @@
 <p align="justify"> The prplHypervisor configuration is made through readable configuration files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/&lt;platform_board>/cfg folder has some configuration file samples. The cfg files are structured in two main groups: <b>system</b> and <b>virtual_machines</b>. The system group contains system-wide configuration, while the virtual_machines group contains the configuration of each VM. The properties of each group are detailed below. </p>
 
-# Description of System Group Properties
+# Description of System Group
 
 
 | Propriety | Type | Description | Valid Range |
@@ -23,7 +23,7 @@ system = {
 
 <p align="justify"> The scheduler_quantum_ms property determines the interval between guest’s context switching in milliseconds. Thus, a value of 10 means that a guest will perform during 10ms before to be preempted. As the pic32mz does not implements the interrupt pass-through feature, timer interrupts cannot be directly handled by the guests. To emulate guest timer interrupts the hypervisor inject virtual interrupts on the guests in intervals of guest_quantum_ms (in miliseconds). </p>
 
-# Virtual Machines Group Properties Description
+# Description of Virtual Machines Group
 
 | Property | Type | Description | Valid Range 
 |-----------------|--------------|----------------------------------------|----------------------------------------|
