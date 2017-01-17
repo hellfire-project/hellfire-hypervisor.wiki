@@ -4,7 +4,7 @@
 
 
 | Propriety | Type | Description | Valid Range |
-|-----------------|--------------|----------------------------------------|----------------------------------------|
+|-------------|--------------|---------------------------------------------|-------------------------------|
 | debug | Array of strings | Optional list of defines for output messages for debug purposes. | WARNINGS, INFOS, and ERRORS. |
 | uart_speed | integer |  Console UART baudrate. | 115200, 57600 and 9600. Other baud rates may be used. |
 | scheduler_quantum_ms | integer | Timer interval in milliseconds for the hypervisor scheduler timer. | Positive integers.| 
