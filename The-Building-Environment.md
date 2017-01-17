@@ -2,11 +2,11 @@
 
 # Prerequisites
 
-* Ubuntu 64 14.04 LTS or higher. It should work on Debian as well;
+* Ubuntu 64-bit 14.04 LTS or higher. It should work on Debian as well;
 * A PIC32MZ supported board;
 * Cables for the corresponding board. 
 
-**Note**: The installation script supports only 64 bit systems. If you are running a Linux 32 bits you need to install the required tools manually [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+**Note**: The installation script supports only 64-bit systems. If you are running a Linux 32-bit you need to install the required tools manually, see [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
 
 # List of Packages to be Installed
 
