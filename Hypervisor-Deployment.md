@@ -31,7 +31,7 @@ These bootloaders were generated from the project https://github.com/chipKIT32/P
 
 # Compiling the prplHypervisor
 
-<p align="justify">From the folder prpl-hypervisor created on <i>git clone</i> command, go to the platform corresponding of your board.  The available platforms (folders) are: </p>
+<p align="justify">From the prpl-hypervisor folder created with <i>git clone</i> command, go to the platform corresponding to your board.  The available platforms (folders) are: </p>
 
 * platform/pic32mz_starter_kit;
 * platform/pic32mz_chipkit_Wifire, and;
