@@ -87,7 +87,7 @@ CONFIG_INTERRUPT_REDIRECT_DRV = yes
 
 # Uploading the firmware
 
-<p align="justify">Upload the resulting firmware.hex file to the board using the <i>make load</i> command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cables to the supported boards.</p>
+<p align="justify">Upload the resulting firmware.hex file to the board using the <i>make load</i> command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cables for the supported boards.</p>
 
 | Board | Required Cables | Connections |
 |--------------------------|------------------------------|----------------------------------|
