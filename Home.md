@@ -9,7 +9,7 @@
 Table of Contents
 
 1. [[Supported Boards | https://github.com/prplfoundation/prpl-hypervisor/wiki/Supported-Boards]]
-2. [[Configuring The Building Environment | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment]]
+2. [[The Building Environment | https://github.com/prplfoundation/prpl-hypervisor/wiki/The-Building-Environment]]
 3. [[Hypervisor Deployment | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Deployment]]
 4. [[Hypervisor Configuration | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration]]
 5. [[Bare-metal Application Development | https://github.com/prplfoundation/prpl-hypervisor/wiki/Bare-metal-application-development]]
