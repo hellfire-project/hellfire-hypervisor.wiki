@@ -1,6 +1,6 @@
 <p align="justify"> The prplHypervisor configuration is made through readable configuration files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/&lt;platform_board>/cfg folder has some configuration file samples. The cfg files are structured in two main groups: <b>system</b> and <b>virtual_machines</b>. The system group contains system-wide configuration, while the virtual_machines group contains the configuration of each VM. The properties of each group are detailed below. </p>
 
-# System Group Properties Description
+# Description of System Group Properties
 
 
 | Propriety | Type | Description | Valid Range |
