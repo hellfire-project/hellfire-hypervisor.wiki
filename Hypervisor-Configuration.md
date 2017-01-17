@@ -8,7 +8,7 @@
 | debug | Array of strings | Optional list of defines for output messages for debug purposes. | WARNINGS, INFOS, and ERRORS. |
 | uart_speed | integer |  Console UART baudrate. | 115200, 57600 and 9600. Other baud rates may be used. |
 | scheduler_quantum_ms | integer | Timer interval in milliseconds for the hypervisor scheduler timer. | Positive integers.| 
-| guest_quantum_ms | integer | Interval in milliseconds for the virtual timer interrupt injection on guests. | Positive integers greater than or iqual to 3. |
+| guest_quantum_ms | integer | Interval in milliseconds for the virtual timer interrupt injection on guests. | Positive integers greater than or equal to 3. |
 
 ## Example of a valid system configuration
 
