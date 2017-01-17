@@ -1,6 +1,6 @@
 <p align="justify">The prplHypervisor&trade; is the industry-first open source hypervisor specifically designed to provide security
 through separation for the billions of embedded connected devices that power the Internet of Things. The MIPS
-M5150 version of the prplHypervisor&trade; implements MIPS VZ extensions to provide a lightweight isolation layer for Microchip Technology’s PIC32MZ microcontrollers. In addition to real-time hardware virtualization, the
+M5150 version of the prplHypervisor&trade; implements MIPS VZ extensions to provide a lightweight isolation layer for Microchip Technology’s PIC32MZ microcontrollers. In addition the
 prplHypervisor&trade; provides additional security services including prplPUF&trade; authentication and
 prplSecureInterVM&trade; communications. </p>
 
