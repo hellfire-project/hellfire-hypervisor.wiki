@@ -1,0 +1,28 @@
+Before compiling the prplHypervisor&trade; for the first time, you need to setup a building environment on your host machine. I install script will automatize the most of the steps. Around 900MB will be downloaded. 
+
+# Prerequisites
+
+* Ubuntu 64 14.04 LTS or higher. It should work on Debian as well;
+* A PIC32MZ supported board;
+* Cables for the corresponding board. 
+
+**Note**: The installation script supports only 64 bit systems. If you are running a Linux 32 bits you need to install the required tools manually [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+
+# List of Packages to be Installed
+
+* gcc-multilib;
+* libc6:i386;
+* libncurses5:i386;
+* libstdc++6:i386;
+* libexpat1-dev:i386;
+* libX11-dev:i386;
+* libXext-dev:i386;
+* srecord;
+* libconfig-dev;
+* git.
+
+# List of tools to be Installed
+
+* Codescape GNU Tools Package 2016.05-03 for MIPS MTI Bare Metal x86_64;
+* MPLABX IPE.
+
