@@ -1,6 +1,6 @@
 <p align="justify">To develop new applications, go to the ~/prplHypervisor/bare-metal-apps/apps folder and see the blink, ping, pong and other folders. Each folder contains the implementation of a bare-metal application. These applications became guests during the hypervisor execution. </p>
 
-<p align="justify">The hypervisor can perform up to 6 bare-metal applications (virtual machines). Each virtual machine has configurable SRAM and FLASH sizes, as demostraded [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration#description-of-the-virtual-machines-group]]. To compile different bare-metal applications, modify the input configuration file in platform/&ltplatform_directory>/Makefile, as in the following example:</p>
+<p align="justify">The hypervisor can perform up to 6 bare-metal applications (virtual machines). Each virtual machine has configurable SRAM and FLASH sizes, as demostraded [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration#description-of-the-virtual-machines-group]]. To compile different bare-metal applications, modify the input configuration file in platform/<platform_directory>/Makefile, as in the following example:</p>
 
 ```
 #Input CFG file for VMs configuration
