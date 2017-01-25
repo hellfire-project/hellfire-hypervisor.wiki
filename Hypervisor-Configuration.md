@@ -22,7 +22,7 @@ system = {
 };
 ```
 
-<p align="justify"> The scheduler_quantum_ms property determines the interval between guest’s context switching in milliseconds. Thus, a value of 10 means that a guest will perform during 10ms before being preempted. Because the pic32mz does not implement the interrupt pass-through feature, timer interrupts cannot be directly handled by the guests. To emulate guest timer interrupts the hypervisor injects virtual interrupts on the guests in intervals of guest_quantum_ms (in milliseconds).  </p>
+<p align="justify"> The scheduler_quantum_ms property determines the interval between guests' context switching in milliseconds. Thus, a value of 10 means that a guest will perform during 10ms before being preempted. Because the pic32mz does not implement the interrupt pass-through feature, timer interrupts cannot be directly handled by the guests. To emulate guest timer interrupts the hypervisor injects virtual interrupts on the guests in intervals of guest_quantum_ms (in milliseconds).  </p>
 
 # Description of Virtual Machines Group
 
