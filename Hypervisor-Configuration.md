@@ -40,9 +40,9 @@ system = {
 | memory_maps.base_addr | integer |  Memory mapping base address | Any virtual address | 
 | memory_maps.page_size | string | Memory mapping size  | MEM_SIZE_4KB, MEM_SIZE_8KB, MEM_SIZE_16KB, MEM_SIZE_32KB, MEM_SIZE_64KB, MEM_SIZE_128KB, MEM_SIZE_256KB, MEM_SIZE_512KB, MEM_SIZE_1MB. | 
 
-## Example of a valid virtual_machine configuration
+## Example of a valid virtual_machines configuration
 
-<p align="justify"> The ping VM has 32KB of SRAM, 64KB of FLASH access to PORTH, and UART2 through virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O and a 4KB page mapped for direct peripheral access on base address 0xbf860000. </p>
+<p align="justify"> The ping VM has 32KB of SRAM, 64KB of FLASH access to PORTH, and UART2 through the virtualized I/O. The pong VM has 32KB of SRAM and FLASH, access to UART2 through virtualized I/O, and a 4KB page mapped for direct peripheral access on base address 0xbf860000. </p>
 
 ```
 virtual_machines = (
