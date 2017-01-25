@@ -1,5 +1,5 @@
 <p align="justify"> 
-The prplHypervisor&trade; is configured through readable files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/<platform_board>/cfg folder has some configuration file samples. The cfg files are structured in two main groups: <b>system</b> and <b>virtual_machines</b>. The system group contains system-wide configurations, while the virtual_machines group contains the configurations of each VM. The properties of each group are specified below. </p>
+The prplHypervisor&trade; is configured through text files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/<platform_board>/cfg folder has some configuration file samples. The cfg files are organized in two main groups: <b>system</b> and <b>virtual_machines</b>. The system group contains system-wide configurations, while the virtual_machines group contains the configurations of each VM. The properties of each group are specified below. </p>
 
 # Description of the System Group
 
@@ -33,7 +33,7 @@ system = {
 | priority | integer | Round-robin scheduler priority. | From 0 to 255. |
 | RAM_size_bytes | string | Size of the VM's RAM. | MEM_SIZE_32KB, MEM_SIZE_64KB, MEM_SIZE_128KB, MEM_SIZE_256KB. |
 | flash_size_bytes | string | Size of the VM's FLASH. | MEM_SIZE_32KB, MEM_SIZE_64KB, MEM_SIZE_128KB, MEM_SIZE_256KB, MEM_SIZE_512KB, MEM_SIZE_1MB. | 
-| fast_interrupts | Array of strings | List of associated interrupts. Allows for the hypervisor to quickly deliver an interrupt to a VM. |  IRQ_ETH | 
+| fast_interrupts | Array of strings | List of associated interrupts. Allows the hypervisor to quickly deliver an interrupt to a VM. |  IRQ_ETH | 
 | device_mapping |  Array of strings | List of associated devices for virtualized I/O. | PORTA through PORTK, UART1 through UART6, SPI1  through SP6, PM and AD1. | 
 | interrupt_redirect |  Array of strings | List of interrupts to redirect to the guest. | All possible IRQs. For example, IRQ_U2RX. See the complete list in pic32mz.h file. |
 | memory_maps | Array of properties | Indicate the VM's memory mapping. | Not applicable. | 
