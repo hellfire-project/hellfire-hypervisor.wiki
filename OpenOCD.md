@@ -22,16 +22,37 @@ The OpenOCD supports:
 * Cheaper hardware debuggers, like the Bus Blaster V3c;
 * GDB.
 
-These features make it a complete solution for embedded debugging.
+These features make it a complete solution for embedded MIPS debugging.
 
 ## OpenOCD source code
 
 <p align="justify">During a debug section you need to able to stop the target execution at a determined address or function, for example, to read the value of the variables, or to execute step by step. For this, you should configure breakpoints to make the execution to stop as desired. You can use source code symbols, like function names or a line numbers, to specify a breakpoint. However, at a low level, the debugger probe will consider the virtual address corresponding to your symbol. In a typical virtualized environment, different guests will have different symbols conflicting in the same virtual addresses. Of course, this is not a problem to virtualization since the hypervisor keeps the guests in a different physical address using the virtual memory to map physical to virtual addresses. However, to debug in a virtualized environment, it is necessary to associate the breakpoint's virtual address to the guest to be debugged. Otherwise, the target will be stopped every time that the virtual address is reached, it doesn't matter who is the guest.</p> 
 
-<p align="justify"> In the VZ MIPS architecture the guest ID is a number that identifies the guest in execution. During the context-switching, the hypervisor writes the guest ID to the guestCtl1 register. Thus, combining the guest ID and a virtual address is possible to create breakpoints specifically for a guest.</p>
+<p align="justify"> In the MIPS VZ architecture the guest ID is a number that identifies the guest in execution. During the context-switching, the hypervisor writes the guest ID to the guestCtl1 register. Thus, combining the guest ID with a virtual address is possible to create breakpoints specifically for a guest.</p>
 
 <p align="justify"> The GDB allows for the creation of conditional breakpoints, where the target will be stopped only if a condition is matched. Thus, GDB needs the ability to read the guestctl1 register to match the guest ID field. Natively, OpenOCD does not return the guestctl1 for GDB inspection. This required a modified version of OpenOCD. </p>
 
 You can see the modified OpenOCD version on [[GitHub | https://github.com/crmoratelli/OpenOCD-0.10.0 ]].
+
+## Installing OpenOCD
+
+* Clone the git repository.
+
+```bash
+git clone https://github.com/crmoratelli/OpenOCD-0.10.0.git
+```
+
+* On OpenOCD-0.10.0 folder, configure and compile the code.
+
+```bash
+./configure --enable-ftdi --disable-werror
+make
+```
+
+* Install on your system.
+
+```bash
+sudo make install
+```
 
 Under construction...
