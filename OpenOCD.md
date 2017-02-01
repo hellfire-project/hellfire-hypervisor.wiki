@@ -1,6 +1,6 @@
 This section will introduce the OpenOCD and guide through its installation. 
 
-# What is OpenOCD? 
+## What is OpenOCD? 
 
 From OpenOCD [[documentation | http://openocd.org/documentation/]]:
 
@@ -24,7 +24,11 @@ The OpenOCD supports:
 
 These features make it a complete solution for embedded debugging.
 
+## OpenOCD source code
 
-During a debug section you need to able to stop the software execution at a determined address or function, for example, to read the value of the variables, or to execute step by step. Thus, you can configure breakpoints to make the execution to stop as desired. You can use symbols, like function names or a source code line number, to specify a breakpoint. However, at a low level, the debugger probe will consider the virtual address corresponding to your symbol. In a typical virtualized environment, different guests will have different symbols conflicting in the same virtual addresses. Of course, this is not a problem to virtualization since the hypervisor keeps the guests in a different physical address using the virtual memory to map physical to virtual addresses. However, in a virtualized environment, it is necessary to associate the breakpoint's virtual address to the guest to be debugged. 
+<p align="justify">During a debug section you need to able to stop the target execution at a determined address or function, for example, to read the value of the variables, or to execute step by step. For this, you should configure breakpoints to make the execution to stop as desired. You can use source code symbols, like function names or a line numbers, to specify a breakpoint. However, at a low level, the debugger probe will consider the virtual address corresponding to your symbol. In a typical virtualized environment, different guests will have different symbols conflicting in the same virtual addresses. Of course, this is not a problem to virtualization since the hypervisor keeps the guests in a different physical address using the virtual memory to map physical to virtual addresses. However, to debug in a virtualized environment, it is necessary to associate the breakpoint's virtual address to the guest to be debugged. Otherwise, the target will be stopped every time that the virtual address is reached, it doesn't matter who is the guest.</p> 
+
+<p align="justify"> In the VZ MIPS architecture the guest ID is a number that identifies the guest in execution. During the context-switching, the hypervisor writes the guest ID to the guestCtl1 register. Thus, combining the guest ID and a virtual address is possible to create breakpoints specifically for a guest.</p>
+
 
 Under construction...
