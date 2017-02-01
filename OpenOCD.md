@@ -77,10 +77,42 @@ prpl-hypervisor/platform/pic32mz_chipkit_Wifire/debug/dp_busblaster.cfg
 <p align="justify">Make sure that <i>ftdi_device_desc</i> property correspondes to <i>Product</i> from your system log. Additionally, <i>ftdi_vid_pid</i> must corresponding to  <i>idVendor</i> and <i>idProduct</i>. Otherwise, OpenOCD will not detect the BB probe. </p>
 
 
-Now, execute OpenOCD with root privilegies.
+Now, execute OpenOCD with root privileges.
 
 ```bash
  sudo openocd -f debug/dp_busblaster.cfg -f debug/wifire.cfg -c "init"
 ```
 
 **Note**: You should be at the *prpl-hypervisor/platform/pic32mz_chipkit_Wifire* folder.
+
+As a result, you should see the following output from OpenOCD:
+
+<blockquote>
+Open On-Chip Debugger 0.10.0-IMG-g6f296b8 (2017-01-31-09:32)<br>
+Licensed under GNU GPL v2<br>
+For bug reports, read<br>
+	http://openocd.org/doc/doxygen/bugs.html<br>
+Info : If you need SWD support, flash KT-Link buffer from https://github.com/bharrisau/busblaster
+and use dp_busblaster_kt-link.cfg instead<br>
+adapter_nsrst_delay: 100<br>
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.<br>
+jtag_ntrst_delay: 100<br>
+srst_only separate srst_gates_jtag srst_open_drain connect_deassert_srst<br>
+adapter speed: 5000 kHz<br>
+scan delay: 20000000 nsec<br>
+running in legacy mode<br>
+    reb                         (Setup for an EJTAGBOOT indicated reset.)<br>
+    rnb                         (Setup for a NORNALBOOT indicated reset.)<br>
+rnb<br>
+Info : clock speed 5000 kHz<br>
+Error: JTAG scan chain interrogation failed: all ones<br>
+Error: Check JTAG interface, timings, target power, etc.<br>
+Error: Trying to use configured scan chain anyway...<br>
+Error: pic32mz.cpu: IR capture error; saw 0x1f not 0x01<br>
+Warn : Bypassing JTAG setup events due to errors<br>
+Polling target pic32mz.cpu failed, trying to reexamine<br>
+Polling target pic32mz.cpu failed, trying to reexamine<br>
+Polling target pic32mz.cpu failed, trying to reexamine<br>
+Polling target pic32mz.cpu failed, trying to reexamine<br>
+...
+<blockquote>
