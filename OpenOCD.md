@@ -30,6 +30,8 @@ These features make it a complete solution for embedded debugging.
 
 <p align="justify"> In the VZ MIPS architecture the guest ID is a number that identifies the guest in execution. During the context-switching, the hypervisor writes the guest ID to the guestCtl1 register. Thus, combining the guest ID and a virtual address is possible to create breakpoints specifically for a guest.</p>
 
-<p align="justify"> The GDB allows for the creation of conditional breakpoints, where the target will only be stopped if a condition is matched. Thus, GDB needs the ability to read the guestctl1 register to match the guest ID field. Natively, OpenOCD does not return the guestctl1 for GDB inspection. This required a modified version of OpenOCD. </p>
+<p align="justify"> The GDB allows for the creation of conditional breakpoints, where the target will be stopped only if a condition is matched. Thus, GDB needs the ability to read the guestctl1 register to match the guest ID field. Natively, OpenOCD does not return the guestctl1 for GDB inspection. This required a modified version of OpenOCD. </p>
+
+You can see the modified OpenOCD version on [[GitHub | https://github.com/crmoratelli/OpenOCD-0.10.0 ]].
 
 Under construction...
