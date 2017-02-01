@@ -57,13 +57,24 @@ sudo make install
 
 ## Detecting your Bus Blater V3c probe
 
-<p align="justify"> Connect the BB probe to a USB port on your host machine. Use <i>dmesg</i> shell command to read your system log. You should see the BB probe detected: </p>
+<p align="justify">Connect the BB probe to a USB port on your host machine. Use <i>dmesg</i> shell command to read your system log. You should see the BB probe detected: </p>
 
 <blockquote>
 usb 2-2: new high-speed USB device number 2 using ehci-pci<br>
-usb 2-2: New USB device found, idVendor=0403, idProduct=7780<br>
+<b>usb 2-2: New USB device found, idVendor=0403, idProduct=7780</b><br>
 usb 2-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3<br>
-usb 2-2: Product: BUSBLASTERv3c<br>
+<b>usb 2-2: Product: BUSBLASTERv3c</b><br>
 usb 2-2: Manufacturer: FTDI<br>
 usb 2-2: SerialNumber: FTZ5VTI4<br>
 </blockquote>
+
+<p align="justify">On the prplHypervisor source code, go to the Chipkit Wi-Fire platform folder and open the dp_busblaster.cfg file:</p>
+
+```
+prpl-hypervisor/platform/pic32mz_chipkit_Wifire/debug/dp_busblaster.cfg
+```
+
+<p align="justify">Make sure that <i>ftdi_device_desc</i> property correspondes to <i>Product</i> from your system log. Additionally, <i>ftdi_vid_pid</i> must corresponding to  <i>idVendor</i> and <i>idProduct</i>. Otherwise, OpenOCD will not detect the BB proble. </p>
+
+
+
