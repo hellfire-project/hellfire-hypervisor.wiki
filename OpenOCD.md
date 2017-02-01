@@ -60,15 +60,10 @@ sudo make install
 <p align="justify"> Connect the BB probe to a USB port on your host machine. Use <i>dmesg</i> shell command to read your system log. You should see the BB probe detected: </p>
 
 <blockquote>
-usb 2-2: new high-speed USB device number 2 using ehci-pci
-
-usb 2-2: New USB device found, idVendor=0403, idProduct=7780
-
-usb 2-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
-
-usb 2-2: Product: BUSBLASTERv3c
-
-usb 2-2: Manufacturer: FTDI
-
-usb 2-2: SerialNumber: FTZ5VTI4
+<p align="justify">usb 2-2: new high-speed USB device number 2 using ehci-pci</p>
+<p align="justify">usb 2-2: New USB device found, idVendor=0403, idProduct=7780</p>
+<p align="justify">usb 2-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3</p>
+<p align="justify">usb 2-2: Product: BUSBLASTERv3c</p>
+<p align="justify">usb 2-2: Manufacturer: FTDI</p>
+<p align="justify">usb 2-2: SerialNumber: FTZ5VTI4</p>
 </blockquote>
