@@ -2,4 +2,5 @@
 
 <p align="justify">This wiki will guide you through the debugging of guests on a ChipKit Wi-Fire board using the GDB (The GNU Project Debugger). Before following the instructions, make sure you are able to compile and load the prplHypervisor to you board. </p>
 
-1. [[Installing OpenOCD | https://github.com/prplfoundation/prpl-hypervisor/wiki/Installing-the-OpenOCD]]
+1. [[ Connecting a Bus Blaster probe to a Digilente Chipkit Wi Fire board | https://github.com/prplfoundation/prpl-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board ]]
+2. [[Installing OpenOCD | https://github.com/prplfoundation/prpl-hypervisor/wiki/Installing-the-OpenOCD]]
