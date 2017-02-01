@@ -17,3 +17,4 @@
 
 1. [[ Connecting a Bus Blaster probe to a Digilente Chipkit Wi Fire board | https://github.com/prplfoundation/prpl-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board ]]
 2. [[Installing OpenOCD | https://github.com/prplfoundation/prpl-hypervisor/wiki/OpenOCD]]
+3. [[Using GDB for debugging | ]]
