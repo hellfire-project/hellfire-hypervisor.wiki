@@ -115,6 +115,6 @@ Polling target pic32mz.cpu failed, trying to reexamine<br>
 Polling target pic32mz.cpu failed, trying to reexamine<br>
 Polling target pic32mz.cpu failed, trying to reexamine<br>
 ...
-<blockquote>
+</blockquote>
 
-OpenOCD executes as a system daemon and you need to connect to it using telnet or GDB. But first, you must to connect the BB probe to you ChipKit Wi-Fire board. See instruction [[here | ]]
+<p align="justify">OpenOCD executes as a system daemon and you need to connect to it using telnet or GDB. But first, you must connect the BB probe to you ChipKit Wi-Fire board. See instruction [[here | ]]. </p>
