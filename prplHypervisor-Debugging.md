@@ -2,7 +2,7 @@
 
 <p align="justify">This wiki will guide you through the debugging of guests on a ChipKit Wi-Fire board using the GDB (The GNU Project Debugger). Before following the instructions, make sure you can compile and load the prplHypervisor to your board. </p>
 
-The following diagram shows the debugging scheme. A host machine is connected through USB to the BB probe which is connected to the target using JTAG interface. In the host, the OpenOCD daemon is executed and accepts connections for telnet or GDB sections. 
+<p align="justify">The following diagram shows the debugging scheme. A host machine interfaces with the BB probe using USB. The BB probe is connected to the target using JTAG interface. In the host, the OpenOCD daemon is executed and accepts connections for telnet or GDB sections.</p>
 
 <table>
   <tbody>
@@ -14,8 +14,6 @@ The following diagram shows the debugging scheme. A host machine is connected th
     </tr>
   </tbody>
 </table>
-
-
 
 1. [[ Connecting a Bus Blaster probe to a Digilente Chipkit Wi Fire board | https://github.com/prplfoundation/prpl-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board ]]
 2. [[Installing OpenOCD | https://github.com/prplfoundation/prpl-hypervisor/wiki/Installing-the-OpenOCD]]
