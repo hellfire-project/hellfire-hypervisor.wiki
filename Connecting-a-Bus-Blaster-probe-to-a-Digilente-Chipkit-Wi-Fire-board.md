@@ -13,7 +13,7 @@
 <table>
   <tbody>
     <tr>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire.jpg" width="300"></td>
+      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire.jpg" width="300"></td><br>
       <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire-top.jpg" width="300" ></td>
     </tr>
     <tr>
