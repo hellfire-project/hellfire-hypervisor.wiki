@@ -12,7 +12,7 @@
 ```
 
 
-<p align="justify"><b>Step 2</b>. From the Chipkit Wi-Fire platform folder execute the openOCD.
+<p align="justify"><b>Step 2</b>. From the Chipkit Wi-Fire platform folder execute the openOCD.</p>
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ sudo openocd -f debug/dp_busblaster.cfg -f debug/wifire     .cfg -c "init"
