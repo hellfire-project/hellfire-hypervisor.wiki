@@ -55,9 +55,9 @@ make
 sudo make install
 ```
 
-## Detecting your Bus Blater V3c proble
+## Detecting your Bus Blater V3c probe
 
-<p align="justify"> Connect the BB probe to a USB port on your host machine. Use <i>dmesg</i> shell command to read your system log. You should see the BB probe detected on your system.
+<p align="justify"> Connect the BB probe to a USB port on your host machine. Use <i>dmesg</i> shell command to read your system log. You should see the BB probe detected: </p>
 
 <blockquote>
 [ 5851.771132] usb 2-2: new high-speed USB device number 2 using ehci-pci
