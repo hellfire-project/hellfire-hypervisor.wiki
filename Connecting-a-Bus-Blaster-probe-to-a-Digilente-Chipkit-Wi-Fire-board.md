@@ -15,8 +15,8 @@ Figure 1.</p>
 <table>
   <tbody>
     <tr>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire.jpg" width="180"></td>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire-top.jpg" width="200" ></td>
+      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire.jpg" width="300"></td>
+      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire-top.jpg" width="300" ></td>
     </tr>
     <tr>
       <td>Figure 1. EJTAG Adapter Board</td>
