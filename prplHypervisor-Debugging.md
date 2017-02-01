@@ -8,7 +8,7 @@
       <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/gdb_bb.jpg" width="800"></td><br>
     </tr>
     <tr>
-      <td align="center">Diagram to the prplHypervisor debugging.</td>
+      <td align="center">Diagram of the prplHypervisor debugging scheme.</td>
     </tr>
   </tbody>
 </table>
