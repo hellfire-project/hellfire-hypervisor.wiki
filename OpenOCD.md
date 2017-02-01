@@ -55,4 +55,3 @@ make
 sudo make install
 ```
 
-Under construction...
