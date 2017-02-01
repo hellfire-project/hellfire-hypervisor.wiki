@@ -4,22 +4,22 @@
 
 <p align="justify">Suppose that you have a virtualized system composed by two guests, and you need to debug the communication between them. For this case, we will use the ping-pong application as an example of simultaneous debugging of two guests.</p>
 
-***
+
 <p align="justify"><b>Step 1</b>. Compile and load the ping-pong example. Go to the Chipkit Wi-Fire platform folder and make sure that you have the CFG_FILE as cfg/sample-ping-pong.cfg. After, perform <i>make</i> and <i>make load</i> commands.</p> 
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ make && make load 
 ```
 
-***
+
 <p align="justify"><b>Step 2</b>. From the Chipkit Wi-Fire platform folder execute the openOCD.
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ sudo openocd -f debug/dp_busblaster.cfg -f debug/wifire     .cfg -c "init"
 ```
 
-***
-<b>Step 3</b>. In another terminal, but still in the Chipkit Wi-Fire platform folder, run the GDB passing the gdbinit file as parameter.
+
+<p align="justify"><b>Step 3</b>. In another terminal, but still in the Chipkit Wi-Fire platform folder, run the GDB passing the gdbinit file as parameter.</p>
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
