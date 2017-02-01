@@ -13,4 +13,5 @@ Table of Contents
 3. [[Hypervisor Deployment | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Deployment]]
 4. [[Hypervisor Configuration | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration]]
 5. [[Bare-metal Application Development | https://github.com/prplfoundation/prpl-hypervisor/wiki/Bare-metal-application-development]]
+6. [[Debugging | https://github.com/prplfoundation/prpl-hypervisor/wiki/prplHypervisor-Debugging ]]
 
