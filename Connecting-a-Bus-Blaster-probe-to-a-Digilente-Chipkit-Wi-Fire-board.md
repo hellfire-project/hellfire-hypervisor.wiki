@@ -11,3 +11,16 @@ Figure 1.</p>
 <li>Pins 2 and 3 on the adapter board pin header to GND J2 and J3 on the Wi-FIRE board.</li>
 <li>Pin 4 on the adapter board pin header to pin 1 of JP1 on the Wi-FIRE board.</li>
 </ul></p>
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire.jpg" width="180"></td>
+      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire-top.jpg" width="200" ></td>
+    </tr>
+    <tr>
+      <td>Figure 1. EJTAG Adapter Board</td>
+      <td>Figure 2. Flying lead connections on the Wi-FIRE board</td>
+    </tr>
+  </tbody>
+</table>
