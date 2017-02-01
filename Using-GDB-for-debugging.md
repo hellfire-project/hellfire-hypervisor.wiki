@@ -2,7 +2,7 @@
 
 ## Debugging scenery example
 
-<p align="justify">Suppose that you have a virtualized system composed by two guests, and you need to debug the communication between them. In this case, We will use the ping-pong application as an example of simultaneous debugging of two guests.</p>
+<p align="justify">Suppose that you have a virtualized system composed by two guests, and you need to debug the communication between them. For this case, we will use the ping-pong application as an example of simultaneous debugging of two guests.</p>
 
 ***
 <p align="justify"><b>Step 1</b>. Compile and load the ping-pong example. Go to the Chipkit Wi-Fire platform folder and make sure that you have the CFG_FILE as cfg/sample-ping-pong.cfg. After, perform <i>make</i> and <i>make load</i> commands.</p> 
