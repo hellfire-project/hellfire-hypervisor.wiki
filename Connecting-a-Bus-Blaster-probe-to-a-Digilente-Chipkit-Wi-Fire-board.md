@@ -2,7 +2,7 @@
 
 <p align="justify"> 1. Connect the adapter board to the 6-pin JTAG connector JP3 on the Wi-FIRE board as shown in Figure 1.</p>
 
-<p align="justify"> 2. Make sure that pins 1 to 6 on the adapter board connect to the JTAG connector on the Wi-FIRE board. </p>
+<p align="justify"> 2. Make sure that pins 1 to 6 on the adapter board connects to the JTAG connector on the Wi-FIRE board. </p>
 
 <p align="justify"> 3. Using flying leads make the following connections as shown in Figure 2:
 <ul>
