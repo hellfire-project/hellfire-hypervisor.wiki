@@ -105,16 +105,7 @@ running in legacy mode<br>
     rnb                         (Setup for a NORNALBOOT indicated reset.)<br>
 rnb<br>
 Info : clock speed 5000 kHz<br>
-Error: JTAG scan chain interrogation failed: all ones<br>
-Error: Check JTAG interface, timings, target power, etc.<br>
-Error: Trying to use configured scan chain anyway...<br>
-Error: pic32mz.cpu: IR capture error; saw 0x1f not 0x01<br>
-Warn : Bypassing JTAG setup events due to errors<br>
-Polling target pic32mz.cpu failed, trying to reexamine<br>
-Polling target pic32mz.cpu failed, trying to reexamine<br>
-Polling target pic32mz.cpu failed, trying to reexamine<br>
-Polling target pic32mz.cpu failed, trying to reexamine<br>
-...
+Info : JTAG tap: pic32mz.cpu tap/device found: 0x1720e053 (mfg: 0x029 (MicrochipTechnology), part: 0x720e, ver: 0x1)<br>
 </blockquote>
 
-<p align="justify">OpenOCD executes as a system daemon and you need to connect to it using telnet or GDB. But first, you must connect the BB probe to you ChipKit Wi-Fire board. See instruction [[here | ]]. </p>
+<p align="justify">OpenOCD executes as a system daemon and you need to connect to it using telnet or GDB. 
