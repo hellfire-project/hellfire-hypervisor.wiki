@@ -19,3 +19,29 @@
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
 ```
+
+Now you should have the GDB console, from where you can send commands to OpenOCD.
+
+```
+GNU gdb (Codescape GNU Tools 2016.05-03 for MIPS MTI Bare Metal) 7.9.1
+Copyright (C) 2015 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+and "show warranty" for details.
+This GDB was configured as "--host=x86_64-pc-linux-gnu --target=mips-mti-elf".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<http://imgtec.com/mips-sdk-support/>.
+Find the GDB manual and other documentation resources online at:
+<http://www.gnu.org/software/gdb/documentation/>.
+For help, type "help".
+Type "apropos word" to search for commands related to "word".
+0x00000000 in ?? ()
+The target is assumed to be little endian
+scan delay: 20000000 nsec
+running in legacy mode
+JTAG tap: pic32mz.cpu tap/device found: 0x1720e053 (mfg: 0x029 (MicrochipTechnology), part: 0x720e, ver: 0x1)
+target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
+(gdb) 
+```
