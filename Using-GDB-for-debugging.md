@@ -158,4 +158,14 @@ The target should stop at the SendMessage() call on guest 1. Try to execute step
 61		return ipc_send(target_id, message, size);
 ```
 
-Under construction...
+In this test, if you type *continue* the target will stop in the second breakpoint, that means, the in the guest number 2. 
+
+```
+(gdb) continue
+Continuing.
+
+Breakpoint 2, ReceiveMessage (source=0x240, message=0xc523f9b, bufsz=206726827, 
+    block=80) at ../../lib/network.c:27
+27	int32_t ReceiveMessage(uint32_t *source, void* message, uint32_t bufsz, uint32_t block){
+```
+
