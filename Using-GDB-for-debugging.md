@@ -133,3 +133,5 @@ Num     Type           Disp Enb Address    What
 ```
 
 Now you are ready to start the target execution. 
+
+## Debugging The Target
