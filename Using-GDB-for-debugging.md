@@ -52,7 +52,9 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 ## Setting Breakpoints
 
-<p align="justify">Until this point, we didn't load any symbol file (.elf) at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible load them at the same time, since they have conflicting addresses. To choose breakpoints before load the symbol file you can look at the .lst files genereted during the compilation. Go to the folder of each bare metal application and open its corresponding .lst file.</p>
+<p align="justify">Until this point, we didn't load any symbol file (.elf) at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible load them at the same time, since they have conflicting addresses. To choose breakpoints before load the symbol file you can look at the .lst files genereted during the compilation. Now, let set your first breakpoint.</p>
+
+<p align="justify"><b>Step 1.</b>Go to the folder of each bare metal application and open its corresponding .lst file.</p>
 
 ```
 ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.lst
@@ -75,7 +77,9 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 9d0052b4:	8fa30008 	lw	v1,8(sp)
 ```
 
-<p align="justify">Now, you need to set a conditional break point to the address 0x9d0052a0. The break conditional is if guest ID is 1. In GDB console do: </p>
+<p align="justify">Now, you need to set a conditional break point to the address 0x9d0052a0. The break conditional is if guest ID is 1. </p>
+
+<p align="justify"><b>Step 2.</b>In GDB console type: </p>
 
 ```
 break *0x9d0052a0 if ($guestctl1 & 0x3f) == 1
@@ -84,5 +88,31 @@ file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
 end
 ```
 <p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. </p>
+```
+<p align="justify"><b>Step 3.</b> Do the same to the function ReceiveMessage on the pong application.</p>
+
+<p align="justify">Find its virtual address:</p>
+```
+9d0050f0:	27bd0010 	addiu	sp,sp,16
+9d0050f4:	03e00008 	jr	ra
+9d0050f8:	00000000 	nop
+
+**9d0050fc <ReceiveMessage>:**
+9d0050fc:	27bdffe0 	addiu	sp,sp,-32
+9d005100:	afbf001c 	sw	ra,28(sp)
+9d005104:	afa40020 	sw	a0,32(sp)
+9d005108:	afa50024 	sw	a1,36(sp)
+9d00510c:	afa60028 	sw	a2,40(sp)
 
 ```
+
+<p align="justify">Set a breakpoint to the address 0x9d0050fc</p>
+
+```
+break *0x9d0050fc if ($guestctl1 & 0x3f) == 2
+command
+file ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
+end
+```
+
+**Note**: See that the guest ID is 2 to the second guest. 
