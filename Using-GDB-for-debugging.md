@@ -1,6 +1,6 @@
 <p align="justify">Using GDB (<a href=https://www.sourceware.org/gdb/>The GNU Project Debugger</a>) you can stop and look inside of one or multiple guests. This is a quick tutorial on how to use GDB to debug the prplHypervisor and guests with the OpenOCD and BB probe. First, make sure that you  <a href=https://github.com/prplfoundation/prpl-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board>connected the BB probe to your board</a>  have installed the <a href=https://github.com/prplfoundation/prpl-hypervisor/wiki/OpenOCD> correct version of OpenOCD </a>on your host machine.</p>
 
-## Debugging scenery example
+## Running OpenOCD and GDB
 
 <p align="justify">Suppose that you have a virtualized system composed by two guests, and you need to debug the communication between them. For this case, we will use the ping-pong application as an example of simultaneous debugging of two guests.</p>
 
@@ -25,7 +25,7 @@
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
 ```
 
-<p align="justify">Now you should have the GDB console as showed below. You can use GDB in a similar to any other situation, for example, executing step by step, reading/writing the variable, etc. The only trick is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target can break to any guest, or even the hypervisor, if they execute the same virtual address.</p>
+<p align="justify">Now you should have the GDB console as showed below. You can use GDB similar to any other situation, for example, executing step by step, reading/writing the variable, etc. The only trick is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target can break to any guest, or even the hypervisor, if they execute the same virtual address.</p>
 
 ```
 GNU gdb (Codescape GNU Tools 2016.05-03 for MIPS MTI Bare Metal) 7.9.1
@@ -52,3 +52,4 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 ## Setting Breakpoints
 
+<p align="justify">Until this point, we didn't load any symbol file at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible load them at the same time, since they have conflicting addresses. 
