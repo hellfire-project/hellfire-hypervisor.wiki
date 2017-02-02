@@ -25,15 +25,14 @@
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
 ```
 
-Now you should have the GDB console, from where you can send commands to OpenOCD.
+<p align="justify">Now you should have the GDB console as showed below. You can use GDB in a similar to any other situation, for example, executing step by step, reading/writing the variable, etc. The only trick is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target can break to any guest, or even the hypervisor, if they execute the same virtual address.</p>
 
 ```
 GNU gdb (Codescape GNU Tools 2016.05-03 for MIPS MTI Bare Metal) 7.9.1
 Copyright (C) 2015 Free Software Foundation, Inc.
 License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
 This is free software: you are free to change and redistribute it.
-There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
-and "show warranty" for details.
+There is NO WARRANTY, to the extent permitted by law.  Type "show copying" and "show warranty" for details.
 This GDB was configured as "--host=x86_64-pc-linux-gnu --target=mips-mti-elf".
 Type "show configuration" for configuration details.
 For bug reporting instructions, please see:
@@ -50,3 +49,6 @@ JTAG tap: pic32mz.cpu tap/device found: 0x1720e053 (mfg: 0x029 (MicrochipTechnol
 target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 (gdb) 
 ```
+
+## Setting Breakpoints
+
