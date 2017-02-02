@@ -74,7 +74,7 @@ usb 2-2: SerialNumber: FTZ5VTI4<br>
 prpl-hypervisor/platform/pic32mz_chipkit_Wifire/debug/dp_busblaster.cfg
 ```
 
-<p align="justify">Make sure that <i>ftdi_device_desc</i> property correspondes to <i>Product</i> from your system log. Additionally, <i>ftdi_vid_pid</i> must corresponding to  <i>idVendor</i> and <i>idProduct</i>. Otherwise, OpenOCD will not detect the BB probe. </p>
+<p align="justify">Make sure that <i>ftdi_device_desc</i> property corresponds to <i>Product</i> from your system log. Additionally, <i>ftdi_vid_pid</i> must correspond to  <i>idVendor</i> and <i>idProduct</i>. Otherwise, OpenOCD will not detect the BB probe. </p>
 
 
 Now, execute OpenOCD with root privileges.
