@@ -119,3 +119,17 @@ end
 
 **Note**: See that the guest ID is 2 to the second guest. 
 
+Use the *info break* GDB command to check your breakpoints:
+
+```
+(gdb) info break
+Num     Type           Disp Enb Address    What
+1       breakpoint     keep y   0x9d0052a0 
+	stop only if ($guestctl1 & 0x3f) == 1
+        file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
+2       breakpoint     keep y   0x9d0050fc 
+	stop only if ($guestctl1 & 0x3f) == 2
+        file ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
+```
+
+Now you are ready to start the target execution. 
