@@ -52,4 +52,10 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 ## Setting Breakpoints
 
-<p align="justify">Until this point, we didn't load any symbol file at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible load them at the same time, since they have conflicting addresses. 
+<p align="justify">Until this point, we didn't load any symbol file (.elf) at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible load them at the same time, since they have conflicting addresses. To choose breakpoints before load the symbol file you can look at the .lst files genereted during the compilation. Go to the folder of each bare metal application and open its corresponding .lst file.</p>
+
+```
+~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.lst
+~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.lst
+```
+
