@@ -59,3 +59,30 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.lst
 ```
 
+<p align="justify">Supose that you need to check what message the ping application is sending to the pong one. You need to find the address of the SendMessage() function call in the ping.lst file. For example:</p>
+
+```
+9d005294:	27bd0020 	addiu	sp,sp,32
+9d005298:	03e00008 	jr	ra
+9d00529c:	00000000 	nop
+
+**9d0052a0 <SendMessage>:**
+9d0052a0:	27bdfff8 	addiu	sp,sp,-8
+9d0052a4:	afa40008 	sw	a0,8(sp)
+9d0052a8:	afa5000c 	sw	a1,12(sp)
+9d0052ac:	afa60010 	sw	a2,16(sp)
+9d0052b0:	8fa7000c 	lw	a3,12(sp)
+9d0052b4:	8fa30008 	lw	v1,8(sp)
+```
+
+<p align="justify">Now, you need to set a conditional break point to the address 0x9d0052a0. The break conditional is if guest ID is 1. In GDB console do: </p>
+
+```
+break *0x9d0052a0 if ($guestctl1 & 0x3f) == 1
+command
+file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
+end
+```
+<p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. </p>
+
+```
