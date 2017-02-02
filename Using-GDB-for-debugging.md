@@ -135,3 +135,27 @@ Num     Type           Disp Enb Address    What
 Now you are ready to start the target execution. 
 
 ## Debugging The Target
+
+All you need to do is to use the GDB debugging commands as you wish. Additionally, you can use the *monitor* command do send commands direclty to OpenOCD. For example, to halt the target board. 
+
+```
+(gdb) monitor reset halt
+``` 
+
+With the target board in halt state use the *continue* command to resume the execution. 
+
+```
+(gdb) continue
+Continuing.
+
+Breakpoint 1, 0x9d0052a0 in ?? ()
+```
+
+The target should stop at the SendMessage() call on guest 1. Try to execute step by step, you should be able to see the line of code of your source code that is being executed. 
+
+```
+(gdb) next                                                                           
+61		return ipc_send(target_id, message, size);
+```
+
+Use the 
