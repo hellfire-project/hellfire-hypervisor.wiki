@@ -88,10 +88,11 @@ file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
 end
 ```
 <p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. </p>
-```
+
 <p align="justify"><b>Step 3.</b> Do the same to the function ReceiveMessage on the pong application.</p>
 
 <p align="justify">Find its virtual address:</p>
+
 
 ```
 9d0050f0:	27bd0010 	addiu	sp,sp,16
