@@ -54,7 +54,7 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 <p align="justify">Until this point, we didn't load any symbol file (.elf) at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible load them at the same time, since they have conflicting addresses. To choose breakpoints before load the symbol file you can look at the .lst files genereted during the compilation. Now, let set your first breakpoint.</p>
 
-<p align="justify"><b>Step 1.</b>Go to the folder of each bare metal application and open its corresponding .lst file.</p>
+<p align="justify"><b>Step 1.</b> Go to the folder of each bare metal application and open its corresponding .lst file.</p>
 
 ```
 ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.lst
@@ -79,11 +79,11 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 <p align="justify">Now, you need to set a conditional break point to the address 0x9d0052a0. The break conditional is if guest ID is 1. </p>
 
-<p align="justify"><b>Step 2.</b>In GDB console type: </p>
+<p align="justify"><b>Step 2.</b> In GDB console type: </p>
 
 ```
-break *0x9d0052a0 if ($guestctl1 & 0x3f) == 1
-command
+(gdb) break *0x9d0052a0 if ($guestctl1 & 0x3f) == 1
+(gdb) command
 file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
 end
 ```
@@ -106,13 +106,14 @@ end
 
 ```
 
-<p align="justify">Set a breakpoint to the address 0x9d0050fc</p>
+<p align="justify">Set a breakpoint to the address 0x9d0050fc.</p>
 
 ```
-break *0x9d0050fc if ($guestctl1 & 0x3f) == 2
-command
+(gdb) break *0x9d0050fc if ($guestctl1 & 0x3f) == 2
+(gdb) command
 file ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
 end
 ```
 
 **Note**: See that the guest ID is 2 to the second guest. 
+
