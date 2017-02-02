@@ -68,7 +68,7 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 9d005298:	03e00008 	jr	ra
 9d00529c:	00000000 	nop
 
-**9d0052a0 <SendMessage>:**
+9d0052a0 <SendMessage>:
 9d0052a0:	27bdfff8 	addiu	sp,sp,-8
 9d0052a4:	afa40008 	sw	a0,8(sp)
 9d0052a8:	afa5000c 	sw	a1,12(sp)
@@ -97,7 +97,7 @@ end
 9d0050f4:	03e00008 	jr	ra
 9d0050f8:	00000000 	nop
 
-**9d0050fc <ReceiveMessage>:**
+9d0050fc <ReceiveMessage>:
 9d0050fc:	27bdffe0 	addiu	sp,sp,-32
 9d005100:	afbf001c 	sw	ra,28(sp)
 9d005104:	afa40020 	sw	a0,32(sp)
