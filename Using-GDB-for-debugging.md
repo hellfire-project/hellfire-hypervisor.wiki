@@ -173,7 +173,7 @@ Breakpoint 2, ReceiveMessage (source=0x240, message=0xc523f9b, bufsz=206726827,
 
 <p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when you show a variable value, it is not getting the correct mapping, and consequently, it you see the wrong value. </p>
 
-<p align="justify">A possible workaround for this limitation is to show the variable address and add the virtual machine memory base. You can see the memory base address for a virtual machine looking at the ram_base variable in the following file: </p>
+<p align="justify">A possible workaround for this limitation is to show the variable address and add the virtual machine memory offset. You can see the memory base address for a virtual machine looking at the ram_base variable in the following file: </p>
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
@@ -182,8 +182,10 @@ Breakpoint 2, ReceiveMessage (source=0x240, message=0xc523f9b, bufsz=206726827,
 Example for a virtual machine with a memory address offset of 0x8000. 
 
 ```
-(gdb) print ret (wrong value!!)
-$2 = 80
+    ret = 0x40;
+
+(gdb) print ret 
+$2 = 80 (wrong value!!)
 
 (gdb) print &ret
 $3 = (int32_t *) 0x80007fdc
