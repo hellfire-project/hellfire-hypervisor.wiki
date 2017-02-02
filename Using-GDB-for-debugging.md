@@ -136,7 +136,7 @@ Now you are ready to start the target execution.
 
 ## Debugging The Target
 
-All you need to do is to use the GDB debugging commands as you wish. Additionally, you can use the *monitor* command do send commands direclty to OpenOCD. For example, to halt the target board. 
+<p align="justify">All you need to do is to use the GDB debugging commands as you wish. Additionally, you can use the *monitor* command do send commands direclty to OpenOCD. For example, to halt the target board. </p>
 
 ```
 (gdb) monitor reset halt
@@ -151,14 +151,14 @@ Continuing.
 Breakpoint 1, 0x9d0052a0 in ?? ()
 ```
 
-The target should stop at the SendMessage() call on guest 1. Try to execute step by step, you should be able to see the line of code of your source code that is being executed. 
+<p align="justify">The target should stop at the SendMessage() call on guest 1. Try to execute step by step, you should be able to see the line of code of your source code that is being executed. </p>
 
 ```
 (gdb) next                                                                           
 61		return ipc_send(target_id, message, size);
 ```
 
-In this test, if you type *continue* the target will stop in the second breakpoint, that means, the in the guest 2. 
+<p align="justify">In this test, if you type *continue* the target will stop in the second breakpoint, that means, the in the guest 2. </p>
 
 ```
 (gdb) continue
@@ -169,7 +169,27 @@ Breakpoint 2, ReceiveMessage (source=0x240, message=0xc523f9b, bufsz=206726827,
 27	int32_t ReceiveMessage(uint32_t *source, void* message, uint32_t bufsz, uint32_t block){
 ```
 
-## Print Variable Values Limitation
+## Printing Variable Values Limitation
 
-When in 
+<p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when you show a variable value, it is not getting the correct mapping, and consequently, it you see the wrong value. </p>
+
+<p align="justify">A possible workaround for this limitation is to show the variable address and add the virtual machine memory base. You can see the memory base address for a virtual machine looking at the ram_base variable in the following file: </p>
+
+```
+~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
+```
+
+Example for a virtual machine with a memory address offset of 0x8000. 
+
+```
+(gdb) print ret (wrong value!!)
+$2 = 80
+
+(gdb) print &ret
+$3 = (int32_t *) 0x80007fdc
+
+(gdb) mon mdw 0x8000FFDC (sum of 0x80007fdc + 0x8000)
+0x8000ffdc: 00000040 (correct value)
+```
+
 
