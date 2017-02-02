@@ -52,7 +52,7 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 ## Setting Breakpoints
 
-<p align="justify">Until this point, we didn't load any symbol file (.elf) at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible load them at the same time, since they have conflicting addresses. To choose breakpoints before load the symbol file you can look at the .lst files genereted during the compilation. Now, let set your first breakpoint.</p>
+<p align="justify">Until this point, we didn't load any symbol file (.elf) at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible to load them at the same time, since they have the same addresses. To choose breakpoints before load the symbol file you can look at the .lst files generated during the compilation. Now, let set your first breakpoint.</p>
 
 <p align="justify"><b>Step 1.</b> Go to the folder of each bare metal application and open its corresponding .lst file.</p>
 
@@ -61,7 +61,7 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.lst
 ```
 
-<p align="justify">Supose that you need to check what message the ping application is sending to the pong one. You need to find the address of the SendMessage() function call in the ping.lst file. For example:</p>
+<p align="justify">Suppose that you need to check what message the ping application is sending to the pong one. You need to find the address of the SendMessage() function call in the ping.lst file. For example:</p>
 
 ```
 9d005294:	27bd0020 	addiu	sp,sp,32
@@ -77,7 +77,7 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 9d0052b4:	8fa30008 	lw	v1,8(sp)
 ```
 
-<p align="justify">Now, you need to set a conditional break point to the address 0x9d0052a0. The break conditional is if guest ID is 1. </p>
+<p align="justify">Now, you need to set a conditional breakpoint to the address 0x9d0052a0. The stop condition is guest ID equal to 1. </p>
 
 <p align="justify"><b>Step 2.</b> In GDB console type: </p>
 
