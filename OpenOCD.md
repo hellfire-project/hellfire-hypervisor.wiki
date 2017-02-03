@@ -36,6 +36,12 @@ You can see the modified OpenOCD version on [[GitHub | https://github.com/crmora
 
 ## Installing OpenOCD
 
+* If you still don't have libtool and automake packages installed, please install them:
+
+```
+sudo apt-get install libtool automake 
+```
+
 * Clone the git repository.
 
 ```bash
@@ -45,6 +51,7 @@ git clone https://github.com/crmoratelli/OpenOCD-0.10.0.git
 * On OpenOCD-0.10.0 folder, configure and compile the code.
 
 ```bash
+./bootstrap
 ./configure --enable-ftdi --disable-werror
 make
 ```
