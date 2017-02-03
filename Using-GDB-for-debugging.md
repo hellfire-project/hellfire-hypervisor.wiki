@@ -25,7 +25,7 @@
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
 ```
 
-<p align="justify">Now you should have the GDB console as showed below. You can use GDB similar to any other situation, for example, executing step by step, reading/writing the variable, etc. The only trick is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target can break to any guest, or even the hypervisor, if they execute the same virtual address.</p>
+<p align="justify">Now you should see the GDB console as showed below. You can use GDB similar to any other situation, for example, executing step by step, reading/writing the variable, etc. The only trick is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target can break to any guest, or even the hypervisor, because they execute the same virtual address.</p>
 
 ```
 GNU gdb (Codescape GNU Tools 2016.05-03 for MIPS MTI Bare Metal) 7.9.1
@@ -61,23 +61,16 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.lst
 ```
 
-<p align="justify">Suppose that you need to check what message the ping application is sending to the pong one. You need to find the address of the SendMessage() function call in the ping.lst file. For example:</p>
+<p align="justify">Suppose that you need to check the variable values on the ping and pong applications. You need to find the address of the main() function of each application. For example, for the ping application look for <i>main</i> in the ping.lst file:</p>
 
 ```
-9d005294:	27bd0020 	addiu	sp,sp,32
-9d005298:	03e00008 	jr	ra
-9d00529c:	00000000 	nop
-
-9d0052a0 <SendMessage>:
-9d0052a0:	27bdfff8 	addiu	sp,sp,-8
-9d0052a4:	afa40008 	sw	a0,8(sp)
-9d0052a8:	afa5000c 	sw	a1,12(sp)
-9d0052ac:	afa60010 	sw	a2,16(sp)
-9d0052b0:	8fa7000c 	lw	a3,12(sp)
-9d0052b4:	8fa30008 	lw	v1,8(sp)
+9d0055b0 <main>:
+9d0055b0:	27bdffa0 	addiu	sp,sp,-96
+9d0055b4:	afbf005c 	sw	ra,92(sp)
+9d0055b8:	afa0001c 	sw	zero,28(sp)
 ```
 
-<p align="justify">Now, you need to set a conditional breakpoint to the address 0x9d0052a0. The stop condition is guest ID equal to 1. </p>
+<p align="justify">Now, you need to set a conditional breakpoint to the address 0x9d0055b0. The stop condition is guest ID equal to 1. </p>
 
 <p align="justify"><b>Step 2.</b> In GDB console type: </p>
 
@@ -85,35 +78,32 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 (gdb) break *0x9d0052a0 if ($guestctl1 & 0x3f) == 1
 (gdb) command
 file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
+mon target guest_offset 0x8000
 end
 ```
-<p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. </p>
+<p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. The <i>mon target guest_offset will be explained ahead.</i></p>
 
-<p align="justify"><b>Step 3.</b> Do the same to the function ReceiveMessage on the pong application.</p>
+<p align="justify"><b>Step 3.</b> Do the same to the pong application.</p>
 
-<p align="justify">Find its virtual address:</p>
+<p align="justify">Find the virtual address to the main() call:</p>
 
 
 ```
-9d0050f0:	27bd0010 	addiu	sp,sp,16
-9d0050f4:	03e00008 	jr	ra
-9d0050f8:	00000000 	nop
-
-9d0050fc <ReceiveMessage>:
-9d0050fc:	27bdffe0 	addiu	sp,sp,-32
-9d005100:	afbf001c 	sw	ra,28(sp)
-9d005104:	afa40020 	sw	a0,32(sp)
-9d005108:	afa50024 	sw	a1,36(sp)
-9d00510c:	afa60028 	sw	a2,40(sp)
+9d00584c <main>:
+9d00584c:	27bdffd0 	addiu	sp,sp,-48
+9d005850:	afbf002c 	sw	ra,44(sp)
+9d005854:	24040002 	li	a0,2
+9d005858:	0f401655 	jal	9d005954 <serial_select>
 
 ```
 
-<p align="justify">Set a breakpoint to the address 0x9d0050fc.</p>
+<p align="justify">Set a breakpoint to the address 0x9d00584c.</p>
 
 ```
-(gdb) break *0x9d0050fc if ($guestctl1 & 0x3f) == 2
+(gdb) break *0x9d00584c if ($guestctl1 & 0x3f) == 2
 (gdb) command
 file ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
+mon target guest_offset 0x10000
 end
 ```
 
@@ -124,12 +114,14 @@ Use the *info break* GDB command to check your breakpoints:
 ```
 (gdb) info break
 Num     Type           Disp Enb Address    What
-1       breakpoint     keep y   0x9d0052a0 
+1       breakpoint     keep y   0x9d0055b0 
 	stop only if ($guestctl1 & 0x3f) == 1
-        file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
-2       breakpoint     keep y   0x9d0050fc 
+        file ~/hyper/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
+        mon target guest_offset 0x8000
+2       breakpoint     keep y   0x9d00584c 
 	stop only if ($guestctl1 & 0x3f) == 2
-        file ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
+        file ~/hyper/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
+        mon target guest_offset 0x10000
 ```
 
 Now you are ready to start the target execution. 
@@ -142,31 +134,46 @@ Now you are ready to start the target execution.
 (gdb) monitor reset halt
 ``` 
 
-With the target board in halt state use the *continue* command to resume the execution. 
+<p align="justify">With the target board in halt state use the *continue* command to resume the execution.
+The target should stop at the main() call on guest 1.  Use the commands  <i>next</i> and <i>print</i> to execute step by step and check the variable values. </p>
 
 ```
-(gdb) continue
+(gdb)(gdb) continue
 Continuing.
+Note: automatically using hardware breakpoints for read-only addresses.
 
-Breakpoint 1, 0x9d0052a0 in ?? ()
-```
+Breakpoint 1, 0x9d0055b0 in ?? ()
+guest_offset: 0x8000
+(gdb) next
+51		uint32_t worst_one_way = 0;
+(gdb) next
+52		uint32_t worst_round_trip = 0;
+(gdb) next
+53		uint32_t best_one_way = 9999999;
+(gdb) next
+54		uint32_t best_round_trip = 9999999;
+(gdb) print best_one_way 
+$1 = 9999999
 
-<p align="justify">The target should stop at the SendMessage() call on guest 1. Try to execute step by step, you should be able to see the line of code of your source code that is being executed. </p>
-
-```
-(gdb) next                                                                           
-61		return ipc_send(target_id, message, size);
 ```
 
 <p align="justify">In this test, if you type *continue* the target will stop in the second breakpoint, that means, the in the guest 2. </p>
 
 ```
-(gdb) continue
-Continuing.
-
-Breakpoint 2, ReceiveMessage (source=0x240, message=0xc523f9b, bufsz=206726827, 
-    block=80) at ../../lib/network.c:27
-27	int32_t ReceiveMessage(uint32_t *source, void* message, uint32_t bufsz, uint32_t block){
+Breakpoint 2, 0x9d00584c in main () at ../../apps/pong/pong.c:38
+guest_offset: 0x10000
+(gdb) next
+43		serial_select(UART2);
+(gdb) next
+45		printf("\nWait...");
+(gdb) next
+47		memset(message_buffer, 0, sizeof(message_buffer));
+(gdb) next
+51			ret = ReceiveMessage(&source, message_buffer, sizeof(message_buffer), 1);
+(gdb) next
+52			if (ret<0){
+(gdb) print ret
+$2 = 64
 ```
 
 ## Printing Variable Values Limitation
