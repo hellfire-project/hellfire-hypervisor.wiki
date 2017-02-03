@@ -176,9 +176,9 @@ guest_offset: 0x10000
 $2 = 64
 ```
 
-## mon target guest_offset
+## The guest_offset Command
 
-<p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when you show a variable value, it is not getting the correct mapping, and consequently, it you see the wrong value. </p>
+<p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when you show a variable value, it is not getting the correct mapping, and consequently, you see the wrong value. </p>
 
 <p align="justify">To workaround for this limitation, use the <i>mon target guest_offset</i> command to set a  memory offset to the virtual machine RAM. You can see the memory base address for a virtual machine looking at the <i>ram_base</i> variable in the following file: </p>
 
@@ -186,7 +186,13 @@ $2 = 64
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
 ```
 
-<p align="justify">The RAM base address of all guests is 0x80000000. If the <i>ram_base</i> is 0x80008000 then the offset is 0x80008000 - 0x80000000 = 0x8000.</p>
+<p align="justify">The RAM start address is 0x80000000. Thus, if the guest's <i>ram_base</i> is 0x80008000 then the offset is 0x80008000 - 0x80000000 = 0x8000. In this case, to check the variable values using GDB  you must to apply the following command:</p>
+
+```
+mon target guest_offset 0x8000
+```
+
+See that you can do this automatically on a breakpoint, as showed above. 
 
 
 
