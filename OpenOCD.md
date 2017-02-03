@@ -36,10 +36,10 @@ You can see the modified OpenOCD version on [[GitHub | https://github.com/crmora
 
 ## Installing OpenOCD
 
-* If you still don't have libtool and automake packages installed, please install them:
+* If you still don't have libtool, automake and libusb packages installed on your host, please install them:
 
 ```
-sudo apt-get install libtool automake 
+sudo apt-get install libtool automake libusb-1.0-0-dev
 ```
 
 * Clone the git repository.
