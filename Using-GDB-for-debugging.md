@@ -134,7 +134,7 @@ Now you are ready to start the target execution.
 (gdb) monitor reset halt
 ``` 
 
-<p align="justify">With the target board in halt state use the *continue* command to resume the execution.
+<p align="justify">With the target board in halt state use the <i>continue</i> command to resume the execution.
 The target should stop at the main() call on guest 1.  Use the commands  <i>next</i> and <i>print</i> to execute step by step and check the variable values. </p>
 
 ```
@@ -157,7 +157,7 @@ $1 = 9999999
 
 ```
 
-<p align="justify">In this test, if you type *continue* the target will stop in the second breakpoint, that means, the in the guest 2. </p>
+<p align="justify">In this test, if you type <i>continue</i> the target will stop in the second breakpoint, that means, the in the guest 2. </p>
 
 ```
 Breakpoint 2, 0x9d00584c in main () at ../../apps/pong/pong.c:38
@@ -176,29 +176,17 @@ guest_offset: 0x10000
 $2 = 64
 ```
 
-## Printing Variable Values Limitation
+## mon target guest_offset
 
 <p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when you show a variable value, it is not getting the correct mapping, and consequently, it you see the wrong value. </p>
 
-<p align="justify">A possible workaround for this limitation is to show the variable address and add the virtual machine memory offset. You can see the memory base address for a virtual machine looking at the ram_base variable in the following file: </p>
+<p align="justify">To workaround for this limitation, use the <i>mon target guest_offset</i> command to set a  memory offset to the virtual machine RAM. You can see the memory base address for a virtual machine looking at the <i>ram_base</i> variable in the following file: </p>
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
 ```
 
-Example for a virtual machine with a memory address offset of 0x8000. 
+<p align="justify">The RAM base address of all guests is 0x80000000. If the <i>ram_base</i> is 0x80008000 then the offset is 0x80008000 - 0x80000000 = 0x8000.</p>
 
-```
-    ret = 0x40;
-
-(gdb) print ret 
-$2 = 80 (wrong value!!)
-
-(gdb) print &ret
-$3 = (int32_t *) 0x80007fdc
-
-(gdb) mon mdw 0x8000FFDC (sum of 0x80007fdc + 0x8000)
-0x8000ffdc: 00000040 (correct value)
-```
 
 
