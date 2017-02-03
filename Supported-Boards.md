@@ -1,4 +1,4 @@
-The table below shows the supported boards.
+Platform boards using the PIC32mz SoC supported are:
 
 
 <table>
@@ -16,4 +16,16 @@ The table below shows the supported boards.
   </tbody>
 </table>
 
-Currently, only PIC32MZ devices are supported. 
+Baikal-T1 SoC support comming soon.
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/baikal-t1.jpg" width="200" ></td>
+    </tr>
+    <tr>
+      <td>Baikal-T1 SoC.</td>
+    </tr>
+  </tbody>
+</table>
+
