@@ -81,7 +81,7 @@ file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
 mon target guest_offset 0x8000
 end
 ```
-<p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. The <i>mon target guest_offset will be explained ahead.</i></p>
+<p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. The <i>mon target guest_offset</i> command will be explained in the next section.</p>
 
 <p align="justify"><b>Step 3.</b> Do the same to the pong application.</p>
 
