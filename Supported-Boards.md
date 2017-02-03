@@ -1,4 +1,4 @@
-Platform boards using the PIC32mz SoC supported:
+Platform boards supported using the PIC32mz SoC:
 
 
 <table>
