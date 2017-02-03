@@ -16,7 +16,10 @@ Platform boards using the PIC32mz SoC supported:
   </tbody>
 </table>
 
-...
+
+
+***
+
 Baikal-T1 SoC support comming soon.
 
 <table>
