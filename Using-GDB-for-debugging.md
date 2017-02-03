@@ -180,7 +180,7 @@ $2 = 64
 
 <p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when you show a variable value, it is not getting the correct mapping, and consequently, you see the wrong value. </p>
 
-<p align="justify">To workaround for this limitation, use the <i>mon target guest_offset</i> command to set a  memory offset to the virtual machine RAM. You can see the memory base address for a virtual machine looking at the <i>ram_base</i> variable in the following file: </p>
+<p align="justify">To workaround this limitation, use the <i>mon target guest_offset</i> command to set a  memory offset to the guest's RAM. You can see the memory base address for a virtual machine looking at the <i>ram_base</i> variable in the following file: </p>
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
