@@ -2,10 +2,9 @@
 
 ## Running OpenOCD and GDB
 
-<p align="justify">Suppose that you have a virtualized system composed by two guests, and you need to debug the communication between them. For this case, we will use the ping-pong application as an example of simultaneous debugging of two guests.</p>
+<p align="justify">Suppose that you have a virtualized system composed of two guests, and you need to debug the communication between them. In this case, we will use the ping-pong application as an example of simultaneous debugging of two guests.</p>
 
-
-<p align="justify"><b>Step 1</b>. Compile and load the ping-pong example. Go to the Chipkit Wi-Fire platform folder and make sure that you have the CFG_FILE as cfg/sample-ping-pong.cfg. After, perform <i>make</i> and <i>make load</i> commands.</p> 
+<p align="justify"><b>Step 1</b>. Compile and load the ping-pong example. Go to the Chipkit Wi-Fire platform folder and make sure that you have the CFG_FILE as cfg/sample-ping-pong.cfg. Then, perform <i>make</i> and <i>make load</i> commands.</p> 
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ make && make load 
@@ -19,13 +18,13 @@
 ```
 
 
-<p align="justify"><b>Step 3</b>. In another terminal, but still in the Chipkit Wi-Fire platform folder, run the GDB passing the gdbinit file as parameter.</p>
+<p align="justify"><b>Step 3</b>. In another terminal, but still in the Chipkit Wi-Fire platform folder, run the GDB using the gdbinit file as a parameter.</p>
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
 ```
 
-<p align="justify">Now you should see the GDB console as showed below. You can use GDB similar to any other situation, for example, executing step by step, reading/writing the variable, etc. The only trick is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target can break to any guest, or even the hypervisor, because they execute the same virtual address.</p>
+<p align="justify">Now you should see the GDB console as shown below. You can use GDB in the same way as you would in in any other situation, for example, executing step by step, reading/writing the variable, etc. The only difference is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target may stop when it gets to any guest, or even the hypervisor, because they all execute the same virtual address.</p>
 
 ```
 GNU gdb (Codescape GNU Tools 2016.05-03 for MIPS MTI Bare Metal) 7.9.1
@@ -52,16 +51,17 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 ## Setting Breakpoints
 
-<p align="justify">Until this point, we didn't load any symbol file (.elf) at GDB. The prplHypervisor and each guest correspond to a different elf file. All these files have the same base virtual address. Therefore, it is not possible to load them at the same time, since they have the same addresses. To choose breakpoints before load the symbol file you can look at the .lst files generated during the compilation. Now, let set your first breakpoint.</p>
+<p align="justify">Up to this point, we haven’t loaded any symbol files (.elf) in the GDB. The prplHypervisor and each guest correspond to a different .elf file. Because all of these files have the same base virtual address, it is not possible to load them at the same time. To choose breakpoints before loading the symbol file you can look at the .lst files generated during the compilation. Now, let’s set your first breakpoint.
+</p>
 
-<p align="justify"><b>Step 1.</b> Go to the folder of each bare metal application and open its corresponding .lst file.</p>
+<p align="justify"><b>Step 1.</b>  Go to the folder of each bare metal application and open the corresponding .lst file.</p>
 
 ```
 ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.lst
 ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.lst
 ```
 
-<p align="justify">Suppose that you need to check the variable values on the ping and pong applications. You need to find the address of the main() function of each application. For example, for the ping application look for <i>main</i> in the ping.lst file:</p>
+<p align="justify">If you need to check the variable values of the ping and pong applications, you will need to find the address of the main() function of each application. For example, for the ping application look for <i>main</i> in the ping.lst file:</p>
 
 ```
 9d0055b0 <main>:
