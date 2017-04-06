@@ -83,9 +83,9 @@ end
 ```
 <p align="justify">The above command will create a conditional breakpoint and load the ping.elf symbol file automatically when the target stops. The <i>mon target guest_offset</i> command will be explained in the next section.</p>
 
-<p align="justify"><b>Step 3.</b> Do the same to the pong application.</p>
+<p align="justify"><b>Step 3.</b> Do the same for the pong application.</p>
 
-<p align="justify">Find the virtual address to the main() call:</p>
+<p align="justify">Find the virtual address of the main() call:</p>
 
 
 ```
@@ -97,7 +97,7 @@ end
 
 ```
 
-<p align="justify">Set a breakpoint to the address 0x9d00584c.</p>
+<p align="justify">Set a breakpoint at the address 0x9d00584c.</p>
 
 ```
 (gdb) break *0x9d00584c if ($guestctl1 & 0x3f) == 2
@@ -107,7 +107,7 @@ mon target guest_offset 0x10000
 end
 ```
 
-**Note**: See that the guest ID is 2 to the second guest. 
+**Note**: See that the guest ID is 2 for the second guest. 
 
 Use the *info break* GDB command to check your breakpoints:
 
@@ -128,14 +128,13 @@ Now you are ready to start the target execution.
 
 ## Debugging The Target
 
-<p align="justify">All you need to do is to use the GDB debugging commands as you wish. Additionally, you can use the *monitor* command do send commands direclty to OpenOCD. For example, to halt the target board. </p>
+<p align="justify">All you need to do is to use the GDB debugging commands as you wish. Additionally, you can use the <i>monitor</i> command to send commands directly to OpenOCD. For example, to halt the target board. </p>
 
 ```
 (gdb) monitor reset halt
 ``` 
 
-<p align="justify">With the target board in halt state use the <i>continue</i> command to resume the execution.
-The target should stop at the main() call on guest 1.  Use the commands  <i>next</i> and <i>print</i> to execute step by step and check the variable values. </p>
+<p align="justify">With the target board in halt state use the continue command to resume the execution. The target should stop at the main() call in guest 1. Use the commands next and print to execute step by step and check the variable values. </p>
 
 ```
 (gdb)(gdb) continue
@@ -157,7 +156,7 @@ $1 = 9999999
 
 ```
 
-<p align="justify">In this test, if you type <i>continue</i> the target will stop in the second breakpoint, that means, the in the guest 2. </p>
+<p align="justify">In this test, if you type continue the target will stop at the second breakpoint in guest 2. </p>
 
 ```
 Breakpoint 2, 0x9d00584c in main () at ../../apps/pong/pong.c:38
@@ -178,21 +177,21 @@ $2 = 64
 
 ## The guest_offset Command
 
-<p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when you show a variable value, it is not getting the correct mapping, and consequently, you see the wrong value. </p>
+<p align="justify">When the target stops at a breakpoint, the Root TLB is disabled. That means, when a variable value is shown, it is not getting correctly mapped, and consequently, you see the wrong value. </p>
 
-<p align="justify">To workaround this limitation, use the <i>mon target guest_offset</i> command to set a  memory offset to the guest's RAM. You can see the memory base address for a virtual machine looking at the <i>ram_base</i> variable in the following file: </p>
+<p align="justify">To workaround this limitation, use the <i>mon target guest_offset</i> command to set a memory offset to the guest's RAM. You can see the memory base address for a virtual machine by looking at the <i>ram_base</i> variable in the following file: </p>
 
 ```
 ~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
 ```
 
-<p align="justify">The RAM start address is 0x80000000. Thus, if the guest's <i>ram_base</i> is 0x80008000 then the offset is 0x80008000 - 0x80000000 = 0x8000. In this case, to check the variable values using GDB  you must to apply the following command:</p>
+<p align="justify">The RAM start address is 0x80000000. Thus, if the guest's <i>ram_base</i> is 0x80008000 then the offset is 0x80008000 - 0x80000000 = 0x8000. In this case, to check the variable values using GDB  you must apply the following command:</p>
 
 ```
 mon target guest_offset 0x8000
 ```
 
-See that you can do this automatically on a breakpoint, as showed above. 
+You can do this automatically on a breakpoint, as shown above. 
 
 
 
