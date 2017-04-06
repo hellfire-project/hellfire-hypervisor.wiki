@@ -1,4 +1,4 @@
-This section will introduce the OpenOCD and guide through its installation. 
+This section will introduce OpenOCD and guide you through its installation.
 
 ## What is OpenOCD? 
 
@@ -26,11 +26,11 @@ These features make it a complete solution for embedded MIPS debugging.
 
 ## OpenOCD source code
 
-<p align="justify">During a debug section you need to able to stop the target execution at a determined address or function, for example, to read the value of the variables, or to execute step by step. For this, you should configure breakpoints to make the execution to stop as desired. You can use source code symbols, like function names or a line numbers, to specify a breakpoint. However, at a low level, the debugger probe will consider the virtual address corresponding to your symbol. In a typical virtualized environment, different guests will have different symbols conflicting in the same virtual addresses. Of course, this is not a problem to virtualization since the hypervisor keeps the guests in a different physical address using the virtual memory to map physical to virtual addresses. However, to debug in a virtualized environment, it is necessary to associate the breakpoint's virtual address to the guest to be debugged. Otherwise, the target will be stopped every time that the virtual address is reached, it doesn't matter who the guest is.</p> 
+<p align="justify">While debugging you need to be able to stop the target execution at a specific address or function, for example, to read the value of the variables, or to execute step-by-step. For this, you should configure breakpoints to make it stop when desired. You can use source code symbols, like function names or line numbers, to specify a breakpoint. However, at a low level, the debugger probe will use the virtual address corresponding to your symbol. In a typical virtualized environment, different guests will have different symbols conflicting at the same virtual addresses. Of course, this is not a problem for virtualization since the hypervisor keeps the guests at a different physical address using the virtual memory to map physical to virtual addresses. However, to debug in a virtualized environment, it is necessary to associate the breakpoint's virtual address to the guest that will be  debugged. Otherwise, the target will be stopped every time that the virtual address is reached, it doesn't matter who the guest is.</p> 
 
-<p align="justify"> In the MIPS-VZ architecture, the guest ID is a number that identifies the guest in execution. During the context-switching, the hypervisor writes the guest ID to the guestCtl1 register. Thus, combining the guest ID with a virtual address is possible to create breakpoints specifically for a guest.</p>
+<p align="justify"> In the MIPS-VZ architecture, the guest ID is a number that identifies the guest that is running. During the context-switching, the hypervisor writes the guest ID to the guestCtl1 register. Thus, by combining the guest ID with a virtual address it is possible to create breakpoints for a specific guest.</p>
 
-<p align="justify"> The GDB allows for the creation of conditional breakpoints, where the target will be stopped only in matching conditions. Thus, GDB needs the ability to read the guestctl1 register to match the guest ID field. Natively, OpenOCD does not return the guestctl1 for GDB inspection. Thus, it is required a modified version of OpenOCD. </p>
+<p align="justify"> The GDB allows for the creation of conditional breakpoints, where the target will be stopped only when the conditions match these specifications. Thus, GDB needs the ability to read the guestctl1 register to match the guest ID field. The original version of OpenOCD does not return the guestctl1 for GDB inspection. Thus, a modified version of OpenOCD is required. </p>
 
 You can see the modified OpenOCD version on [[GitHub | https://github.com/crmoratelli/OpenOCD-0.10.0 ]].
 
@@ -48,7 +48,7 @@ sudo apt-get install libtool automake libusb-1.0-0-dev
 git clone https://github.com/crmoratelli/OpenOCD-0.10.0.git
 ```
 
-* On OpenOCD-0.10.0 folder, configure and compile the code.
+* In OpenOCD-0.10.0 folder, configure and compile the code.
 
 ```bash
 ./bootstrap
@@ -56,7 +56,7 @@ git clone https://github.com/crmoratelli/OpenOCD-0.10.0.git
 make
 ```
 
-* Install on your system.
+* Install it in your system.
 
 ```bash
 sudo make install
@@ -64,7 +64,7 @@ sudo make install
 
 ## Detecting your Bus Blater V3c probe
 
-<p align="justify">Connect the BB probe to a USB port on your host machine. Use <i>dmesg</i> shell command to read your system log. You should see the BB probe detected: </p>
+<p align="justify">Connect the BB probe to a USB port on your host machine. Use the dmesg shell command to read your system’s log. It should detect the BB probe: </p>
 
 <blockquote>
 usb 2-2: new high-speed USB device number 2 using ehci-pci<br>
@@ -75,13 +75,13 @@ usb 2-2: Manufacturer: FTDI<br>
 usb 2-2: SerialNumber: FTZ5VTI4<br>
 </blockquote>
 
-<p align="justify">On the prplHypervisor source code, go to the Chipkit Wi-Fire platform folder and open the dp_busblaster.cfg file:</p>
+<p align="justify">In the prplHypervisor source code, go to the Chipkit Wi-Fire platform folder and open the dp_busblaster.cfg file:</p>
 
 ```
 prpl-hypervisor/platform/pic32mz_chipkit_Wifire/debug/dp_busblaster.cfg
 ```
 
-<p align="justify">Make sure that <i>ftdi_device_desc</i> property corresponds to <i>Product</i> from your system log. Additionally, <i>ftdi_vid_pid</i> must correspond to  <i>idVendor</i> and <i>idProduct</i>. Otherwise, OpenOCD will not detect the BB probe. </p>
+<p align="justify">Make sure that the ftdi_device_desc property corresponds to the Product number from your system’s log. Additionally, the ftdi_vid_pid must correspond to the idVendor and idProduct. Otherwise, OpenOCD will not detect the BB probe. </p>
 
 
 Now, execute OpenOCD with root privileges.
