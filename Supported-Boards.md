@@ -20,7 +20,7 @@ Platform boards supported using the PIC32mz SoC:
 
 ***
 
-Baikal-T1 SoC support.
+Platform boards supported using the P5600 core:
 
 <table>
   <tbody>
@@ -28,7 +28,7 @@ Baikal-T1 SoC support.
       <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/baikal-t1.jpg" width="200" ></td>
     </tr>
     <tr>
-      <td>Baikal-T1 SoC (P5600).</td>
+      <td>Baikal-T1 SoC</td>
     </tr>
   </tbody>
 </table>
