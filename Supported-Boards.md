@@ -1,4 +1,4 @@
-Platform boards supported using the PIC32mz SoC:
+Platform boards supported using the PIC32mz (M5150 core) SoC:
 
 
 <table>
