@@ -49,38 +49,10 @@ CROSS_COMPILER = mipsel-unknown-linux-gnu-
 
 # Uploading the firmware
 
-<p align="justify">Upload the resulting firmware.hex file to the board using the <i>make load</i> command. Make sure that you have a cable connected to the UART port on your board. The following table shows the required cables for the supported boards.</p>
+<p align="justify">The TFTP protocol will be used to upload the firmware to the Baikal board. Thus, this tutorial considers that you already have a TFTP server on your host machine. If you need to install a TFTP server see the instruction suggestion bellow:</p>
 
-| Board | Required Cables | Connections |
-|--------------------------|------------------------------|----------------------------------|
-| Microchip PIC32MZ Connectivity Starter Kit | 2 x Standard A to mini B cables. | Connect the cables to connectors J3 (power) and J11 (UART). |
-| Digilent PIC32MZ Chiptkit Wi-Fire | 1 x Standard A to mini B cables. |Connect the cable to connector J1 (power/UART). |
-| Microchip PIC32MZ Curiosity board | 1 x Standard A to mini B cables and 1 x Serial to USB adapter. | Connect the mini B cable connector to J3 (power). Use the USB adapter on the UART pins on MikroBus 1. |
-
-
-Expected *make load* command output.
-
-```
-~/prplHypervisor/platform/pic32mz_starter_kit$: make load
-
-stty 115200 raw cs8 -hupcl -parenb -crtscts clocal cread ignpar ignbrk -ixon -ixoff -ixany -brkint -icrnl -imaxbel -opost -onlcr -isig -icanon -iexten -echo -echoe -echok -echoctl -echoke -F /dev/ttyACM0
-
-./pic32prog -S -d /dev/ttyACM0 firmware.hex
-
-Programmer for Microchip PIC32 microcontrollers, Version 2.0.186
-Copyright: (C) 2011-2015 Serge Vakulenko
-Adapter: STK500v2 Bootloader
-Program area: 1d000000-1d1fffff
-Processor: Bootloader
-Flash memory: 2048 kbytes
-Boot memory: 80 kbytes
-Data: 131072 bytes
-Erase: done
-Program flash: ################################# done
-Program rate: 6600 bytes per second
-```
-
-<p align="justify">During power on, the bootloader will wait for 3 seconds before automatically loading the application. During this time, it is possible to flash a new firmware. Thus, before trying to upload a new firmware, press the reset button on your board and wait for the blinking led. </p>
+* [[Install, configure and test TFTP server in Ubuntu | https://importgeek.wordpress.com/2013/09/04/install-configure-and-test-tftp-server-in-ubuntu/]]
+*. [[Installing and testing TFTP server in Ubuntu/Debian | https://mohammadthalif.wordpress.com/2010/03/05/installing-and-testing-tftpd-in-ubuntudebian/]]
 
 
 # Serial output
