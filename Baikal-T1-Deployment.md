@@ -49,10 +49,50 @@ CROSS_COMPILER = mipsel-unknown-linux-gnu-
 
 # Uploading the firmware
 
-<p align="justify">The TFTP protocol will be used to upload the firmware to the Baikal board. Thus, this tutorial considers that you already have a TFTP server on your host machine. If you need to install a TFTP server see the instruction suggestion bellow:</p>
+<p align="justify">The TFTP protocol will be used to upload the firmware to the Baikal board. Thus, this tutorial considers that you already have a TFTP server on your host machine. If you need to install a TFTP server, you may want to follow one of the instruction suggestion bellow:</p>
 
 * [[Install, configure and test TFTP server in Ubuntu | https://importgeek.wordpress.com/2013/09/04/install-configure-and-test-tftp-server-in-ubuntu/]]
 * [[Installing and testing TFTP server in Ubuntu/Debian | https://mohammadthalif.wordpress.com/2010/03/05/installing-and-testing-tftpd-in-ubuntudebian/]]
+
+
+Use the Minicom to connect through Baikal's Serial port and to have access to the u-boot. You should see the following output (choose option "U-Boot console"):
+
+```
+U-Boot 2014.10-g3084ff7 / SDK 3.00.06 (Apr 20 2016 - 12:12:38)                  
+                                                                                
+CPU:   MIPS32 P5600 @ 850 MHz (Rev 1.4)                                         
+FPU:   Present                                                                  
+Cores: 2 (running on CPU0)                                                      
+Timer: 425 MHz                                                                  
+ECC:   L1 L2 (80800ff0)                                                         
+PLLs:  CPU:  850MHz  SATA:1100MHz  ETH: 625MHz                                  
+       PCIE:1000MHz  DDR3: 400MHz  AXI: 425MHz                                  
+Board: Baikal-T BFK                                                             
+       Watchdog enabled                                                         
+I2C:   ready                                                                    
+SPI:   ready                                                                    
+DRAM:  128 MiB                                                                  
+NVRAM: ready                                                                    
+Rev:   1.6                                                                      
+S/N:   1609050921161110305                                                      
+SIMD:  ready                                                                    
+In:    serial                                                                   
+Out:   serial                                                                   
+Err:   serial                                                                   
+Net:   dwmac.bf05e000, dwmac.bf060000                                           
+
+
+  --== BFK boot menu ==--
+
+     Boot 1. Boot from internal flash (ramdisk)
+     Boot 2. Boot from HDD/USB disk (sda1)
+     U-Boot console
+
+
+Press UP/DOWN to move, ENTER to select
+
+BAIKAL # 
+```
 
 
 # Serial output
