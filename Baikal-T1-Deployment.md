@@ -96,16 +96,28 @@ BAIKAL #
 <p align="justify">Make sure that the file <i>firwmare.bin<\i> is in the TFTP server's folder. Then, upload it to the board as described bellow: </p>
 
 ```
-tftp 0xa0000000 192.168.68.1:firmware.bin
+BAIKAL #tftp 0xa0000000 192.168.68.1:firmware.bin
+
+dwmac.bf05e000 Waiting for PHY auto negotiation to complete......... TIMEOUT !
+dwmac.bf05e000: No link.
+Speed: 100, full duplex
+Using dwmac.bf060000 device
+TFTP from server 192.168.68.1; our IP address is 192.168.68.230
+Filename 'firmware.bin'.
+Load address: 0xa0000000
+Loading: ###
+         381.8 KiB/s
+done
+Bytes transferred = 131072 (20000 hex)
 ```
 
 Finally, execute the hypervisor:
 
 ```
-go 0x80002000
+BAIKAL #go 0x80002000
 ```
 
-You should ww
+You should see the following output on Minicom:
 
 ```
 ===========================================================
