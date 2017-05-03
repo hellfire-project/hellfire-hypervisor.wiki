@@ -49,13 +49,12 @@ CROSS_COMPILER = mipsel-unknown-linux-gnu-
 
 # Uploading the firmware
 
-<p align="justify">The TFTP protocol will be used to upload the firmware to the Baikal board. Thus, this tutorial considers that you already have a TFTP server on your host machine. If you need to install a TFTP server, you may want to follow one of the instruction suggestion bellow:</p>
+<p align="justify">The TFTP protocol will be used to upload the firmware to the Baikal board. This tutorial considers that you already have a TFTP server on your host machine. If you need to install a TFTP server, you may want to follow one of the suggestions bellow:</p>
 
 * [[Install, configure and test TFTP server in Ubuntu | https://importgeek.wordpress.com/2013/09/04/install-configure-and-test-tftp-server-in-ubuntu/]]
 * [[Installing and testing TFTP server in Ubuntu/Debian | https://mohammadthalif.wordpress.com/2010/03/05/installing-and-testing-tftpd-in-ubuntudebian/]]
 
-
-Use the Minicom to connect through Baikal's Serial port and to have access to the u-boot. You should see the following output (choose option "U-Boot console"):
+Use the Minicom to connect through Baikal's Serial port to have access to the u-boot. You should see the following output (choose the option "U-Boot console"):
 
 ```
 U-Boot 2014.10-g3084ff7 / SDK 3.00.06 (Apr 20 2016 - 12:12:38)                  
