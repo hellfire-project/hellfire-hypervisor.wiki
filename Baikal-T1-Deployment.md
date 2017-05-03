@@ -93,47 +93,52 @@ Press UP/DOWN to move, ENTER to select
 BAIKAL # 
 ```
 
+<p align="justify">Make sure that the file <i>firwmare.bin<\i> is in the TFTP server's folder. Then, upload it to the board as described bellow: </p>
 
-# Serial output
+```
+tftp 0xa0000000 192.168.68.1:firmware.bin
+```
 
-<p align="justify">You can make a <i>cat</i> command to the corresponding serial port to see the application’s output. The expected output of the default hypervisor configuration is listed below. The default configuration generates the ping-pong application.</p>
+Finally, execute the hypervisor:
+
+```
+go 0x80002000
+```
+
+You should ww
 
 ```
 ===========================================================
-prplHypervsior v0.11.112 (ge35a934) [Oct 13 2016, 20:26:29]
+prplHypervsior v0.12.109 (g0c7453e) [May  3 2017, 12:39:08]
 Copyright (c) 2016, prpl Foundation
 ===========================================================
-CPU ID:        M5150
-ARCH:          Microchip Starter Kit
-SYSCLK:        200MHz
-Heap Size:     29Kbytes
-Scheduler      5ms
-VMs:           2
-
-Initializing Virtual Machines.
-Configuring ping VM starting at 0x80008000 RAM address.
-Configuring pong VM starting at 0x80010000 RAM address.
-PIC32mz in Vectored Interrupt Mode.
-Inter-VM communication hypercalls registered.
-Software reset interrupt (SW1) registered at offset 0x220.
-Initializing USB device in Host mode.
-USB interrupt vector at 0x240
-Device mapping hypercalls registered.
-Ethernet PHY at 0
-Ethernet interface en0: interrupt 153, MAC address d8:80:39:75:a6:1a
-Ethernet device is a SMSC LAN8740A
-CP0 Timer interrupt registered at 0x260.
-ping VM ID 1
-Target VCPU not
-pong VM ID 2 initialized.
-pong VM: message from VM ID 1: "ping? 5" (8 bytes)
-ping VM: message from VM ID 2: "pong!" (6 bytes)
-pong VM: message from VM ID 1: "ping? 20" (9 bytes)
-ping VM: message from VM ID 2: "pong!" (6 bytes)
-pong VM: message from VM ID 1: "ping? 35" (9 bytes)
-ping VM: message from VM ID 2: "pong!" (6 bytes)
-pong VM: message from VM ID 1: "ping? 50" (9 bytes)
-ping VM: message from VM ID 2: "pong!" (6 bytes)
-pong VM: message from VM ID 1: "ping? 65" (9 bytes)
+CPU Core:      P5600
+Board:         Baikal-T1 board.
+System Clock:  850MHz
+Heap Size:     41Kbytes                                                         
+Scheduler:     5ms                                                              
+Guest Tick:    1ms                                                              
+VMs:           2                                                                
+                                                                                
+Initializing Virtual Machines.                                                  
+Configuring ping VM starting at 0x80010000 RAM address.                         
+Configuring pong VM starting at 0x80018000 RAM address.                         
+P5600 core in Vectored Interrupt Mode.                                          
+Inter-VM communication hypercalls registered.                                   
+UART driver enabled.                                                            
+Starting hypervisor execution.                                                  
+Measuring Inter VM communication latency.                                       
+Target VCPU not initialized.                                                    
+Target VCPU not initialized.                                                    
+Wait...                                                                         
+                                                                                
+Round trip latency for messages 64 bytes long.                                  
+        Average 197.96 us                                                       
+        Worst 213 us                                                            
+        Best 198 us                                                             
+One way latency for messages 64 bytes long.                                     
+        Average 97.99 us                                                        
+        Worst 113 us                                                            
+        Best 98 us  
 ...
 ```
