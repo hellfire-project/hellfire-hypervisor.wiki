@@ -7,6 +7,9 @@ Follow the bellow instructions to configure the building environment for PIC32MZ
 
 # Running The Install Script
 
+**Note**: The installation script supports only 64-bit systems. If you are running a Linux 32-bit you need to install the required tools manually, see [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+
+
 Install the git client.
 
 ```bash
@@ -29,3 +32,4 @@ sudo prpl-hypervisor/bin/install-tools.sh
 Follow the instruction on the screen. You will need to restart your computer after the installation.
 
 If you have any problem with the *install-tools.sh* script, please, install the tools and packages manually following the steps [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+
