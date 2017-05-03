@@ -21,3 +21,10 @@
 * libconfig-dev;
 * git.
 
+# Configuring the Building Environment
+
+Choose your platform:
+
+* [[PIC32MZ platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/Building-Environment-for-PIC32MZ]]
+* [[Baikal-T1 platform | ]]
+
