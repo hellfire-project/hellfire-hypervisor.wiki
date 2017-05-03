@@ -14,7 +14,7 @@ The prpl-hypervisor folder should be created. In that folder, checkout the maste
 git checkout master
 ```
 
-Now, follow specific instructions your target:
+Now, follow specific instructions for your target:
 
 1. [[PIC32MZ platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/PiC32MZ-Deployment]]
 2. [[Baikal-T1 platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/Baikal-T1-Deployment]]
