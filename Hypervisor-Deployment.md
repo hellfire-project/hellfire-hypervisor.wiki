@@ -17,4 +17,4 @@ git checkout master
 Now, follow specific instructions your target:
 
 1. [[PIC32MZ platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/PiC32MZ-Deployment]]
-2. [[Baikal-T1 platform | sss]]
+2. [[Baikal-T1 platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/Baikal-T1-Deployment]]
