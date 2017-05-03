@@ -54,7 +54,7 @@ CROSS_COMPILER = mipsel-unknown-linux-gnu-
 * [[Install, configure and test TFTP server in Ubuntu | https://importgeek.wordpress.com/2013/09/04/install-configure-and-test-tftp-server-in-ubuntu/]]
 * [[Installing and testing TFTP server in Ubuntu/Debian | https://mohammadthalif.wordpress.com/2010/03/05/installing-and-testing-tftpd-in-ubuntudebian/]]
 
-Use the Minicom to connect through Baikal's Serial port to have access to the u-boot. You should see the following output (choose the option "U-Boot console"):
+<p align="justify">Use the Minicom to connect through Baikal's Serial port to have access to the u-boot. You should see the following output (choose the option "U-Boot console"):</p>
 
 ```
 U-Boot 2014.10-g3084ff7 / SDK 3.00.06 (Apr 20 2016 - 12:12:38)                  
@@ -93,7 +93,7 @@ Press UP/DOWN to move, ENTER to select
 BAIKAL # 
 ```
 
-<p align="justify">Make sure that the file <i>firwmare.bin<\i> is in the TFTP server's folder. Then, upload it to the board as described bellow: </p>
+<p align="justify">Make sure that the file <i>firwmare.bin</i> is in the TFTP server's folder. Then, upload it to the board as described bellow: </p>
 
 ```
 BAIKAL #tftp 0xa0000000 192.168.68.1:firmware.bin
