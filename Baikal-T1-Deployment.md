@@ -52,7 +52,7 @@ CROSS_COMPILER = mipsel-unknown-linux-gnu-
 <p align="justify">The TFTP protocol will be used to upload the firmware to the Baikal board. Thus, this tutorial considers that you already have a TFTP server on your host machine. If you need to install a TFTP server see the instruction suggestion bellow:</p>
 
 * [[Install, configure and test TFTP server in Ubuntu | https://importgeek.wordpress.com/2013/09/04/install-configure-and-test-tftp-server-in-ubuntu/]]
-*. [[Installing and testing TFTP server in Ubuntu/Debian | https://mohammadthalif.wordpress.com/2010/03/05/installing-and-testing-tftpd-in-ubuntudebian/]]
+* [[Installing and testing TFTP server in Ubuntu/Debian | https://mohammadthalif.wordpress.com/2010/03/05/installing-and-testing-tftpd-in-ubuntudebian/]]
 
 
 # Serial output
