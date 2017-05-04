@@ -25,5 +25,5 @@ chmod +x prpl-hypervisor/bin/install-tools-baikal.sh
 sudo prpl-hypervisor/bin/install-tools-baikal.sh
 ```
 
-Follow the instruction on the screen. You will need to restart your computer after the installation.
+Follow the instruction on the screen. You will need to restart your computer after the installation. If you have any problem with the installation script, you can install it manually [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-the-Building-Enviroment-for-Baikal ]].
 
