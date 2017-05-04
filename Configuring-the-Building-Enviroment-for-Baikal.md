@@ -15,27 +15,21 @@ apt-get install libconfig-dev
 
 1) Download the Baikal BSP package from http://www.baikalelectronics.com/products/T1/
 
-2) Install it in your home folder:
+2) Install the BSP in your home folder:
 
 ```
 chmod +x bsp_baikal_mips_4_00_08.run
 ./bsp_baikal_mips_4_00_08.run
 ```
 
-You should see a baikal folder after installation:
+You should see the baikal folder after installation:
 
 ```
 baikal$ ls
 bin  doc  img  INSTALL  kernel  lib  LICENSE  README  src  usr  VERSION
 ```
 
-3) Install the git client;
-
-```bash
-sudo apt-get install git
-```
-
-4) Finally, set you PATH variable include the path to the gcc compiler:
+3) Finally, set you PATH variable to include the path to the BSP's gcc compiler:
 
 ```
 export PATH="$PATH:"$HOME/baikal/usr/x-tools/mipsel-unknown-linux-gnu/bin""
