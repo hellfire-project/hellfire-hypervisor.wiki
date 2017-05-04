@@ -6,9 +6,8 @@ Perform the following commands to install the required packages on Ubuntu 14.04 
 
 ```bash 
 sudo apt-get update
-apt-get update
-apt-get install srecord
-apt-get install libconfig-dev
+sudo apt-get install srecord
+sudo apt-get install libconfig-dev
 ```
 
 # Install Baikal BSP
