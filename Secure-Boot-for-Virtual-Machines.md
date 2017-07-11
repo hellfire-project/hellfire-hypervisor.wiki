@@ -14,7 +14,7 @@ cd prpl-hypervisor
 git checkout secure-boot-vm
 ```
 
-## Generating the pair of keys:
+## Generating the pair of keys
 
 First, generate the pair of keys. In this version, we only support the algorithm ecdsa-p256. For example:
 ```
