@@ -1,8 +1,6 @@
 
 This page describes how to build a hypervisor that verifies signed virtual machines.
 
-# prplHypervisor
-
 ## Obtaining the prplHypervisor source code
 
 ```
@@ -168,3 +166,22 @@ The hypervisor will only start if successfully verified. Otherwise, the board wi
 and a red LED (LED1) will be turned on, as showed in image bellow.
 
 ![Boot verification failed](http://marceloneves.net/public/pic32mz_starter_kit-small.jpg)
+
+## Signing virtual machine images individually
+
+In the example about, the makefile automatically sign all VMs using the same private key. However, it is possible to sign each VM individually using different keys. This is specially useful when combining VM from different developer/vendors. For example:
+
+```
+cd scripts
+./vmsectool.py sign -t ecdsa-p256 -k ./private_key.txt /tmp/blink.bin
+public_key: 6306b69303c3c5961b5395b6ad5f7d9ccc46b0083d9ddf30a9c74ec1e0c7a04c1c5a7084b1f2e37310c119e60f92725f8ec04126ec2ae89d40cd3e4c583ec5ab
+file size: 32768
+hash: 18047514d4ad0c0393ca201be1ea1084e2a3aaf5f3a5da024812cb2a6ab6981a
+signature: 2bdf93dae336ce6c193ef7c37f35f535e79780806475e51faf6ce501c228a9d821d38d1baa19fc4ad30f9ddd6bf54ef4568779fb272bc611763737abd31321c6
+Signature verification OK.
+```
+ 
+
+
+
+
