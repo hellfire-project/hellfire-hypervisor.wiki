@@ -191,7 +191,7 @@ Reset button (sw1) pressed. Performing software reset.
 In the example about, the makefile automatically sign all VMs using the same private key. However, it is possible to sign each VM individually using different keys. This is specially useful when combining VM from different developer/vendors. For example:
 
 ```
-cd scripts
+cd prpl-hypervisor/scripts
 ./vmsectool.py sign -t ecdsa-p256 -k ./private_key.txt /tmp/blink.bin
 public_key: 6306b69303c3c5961b5395b6ad5f7d9ccc46b0083d9ddf30a9c74ec1e0c7a04c1c5a7084b1f2e37310c119e60f92725f8ec04126ec2ae89d40cd3e4c583ec5ab
 file size: 32768
