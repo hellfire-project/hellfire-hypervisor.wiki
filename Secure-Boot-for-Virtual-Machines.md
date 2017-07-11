@@ -141,7 +141,7 @@ Starting hypervisor execution.
 
 Blink red LED! Total of 0 timer ticks.
 Blink red LED! Total of 335 timer ticks.
-Blink red LED! Total of 670 timer ticks.^C
+Blink red LED! Total of 670 timer ticks.
 ...
 ```
 
