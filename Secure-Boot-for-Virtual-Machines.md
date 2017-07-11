@@ -132,7 +132,6 @@ Initializing USB device in Host mode.
 USB interrupt vector at 0x220
 Software reset interrupt (SW1) registered at offset 0x240.
 Device mapping hypercalls registered.
-WARNING: 
 Ethernet PHY at 0
 Ethernet interface en0: interrupt 153, MAC address d8:80:39:75:a6:1a
 Ethernet device is a SMSC LAN8740A
