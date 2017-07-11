@@ -1,0 +1,159 @@
+
+This page describes how to build a hypervisor that verifies signed virtual machines.
+
+# prplHypervisor
+
+## Obtaining the prplHypervisor source code
+
+```
+git clone https://github.com/prplfoundation/prpl-hypervisor
+```
+
+The prpl-hypervisor directory should be created. Then, checkout the secure-boot-vm branch. 
+
+```
+cd prpl-hypervisor
+git checkout secure-boot-vm
+```
+
+## Building a bare-metal application with a signed image
+
+```
+cd platform/pic32mz_starter_kit
+make
+...
+../../scripts/genhex.sh ping pong blink 
+0+1 records in
+1+0 records out
+32768 bytes (33 kB) copied, 0,000121381 s, 270 MB/s
+padding
+32640
+
+0+1 records in
+1+0 records out
+32640 bytes (33 kB) copied, 0,000103923 s, 314 MB/s
+public_key: 50e67b9b0f4d77bf09b4dce976a7956b87a126dba21d059bbdb1e6ababdac36dfa0946f52609fe8cead853ae72aa7cf7e20142946bb8ddebc56dfa44b60d4ea3
+file size: 32640
+hash: ea4a04019b0bafd55054ae9ba54becb511993ebcb16c9e6d3a889c78ad3c1ed9
+signature: 9a33e2fcba77f05cb5082e75fac1e3240c5bfdf7fbbb840c948841af695744743dce220e620eec7a61a0c4fb36f02f54c2f50f791048a79f62a5324950f0a135
+Signature verification OK.
+
+padding
+32640
+
+0+1 records in
+1+0 records out
+32640 bytes (33 kB) copied, 0,000119285 s, 274 MB/s
+public_key: 50e67b9b0f4d77bf09b4dce976a7956b87a126dba21d059bbdb1e6ababdac36dfa0946f52609fe8cead853ae72aa7cf7e20142946bb8ddebc56dfa44b60d4ea3
+file size: 32640
+hash: 76a1cdd7e0fd1de681c39b33c858cd92ec607631404cbbb9a3bb1bc705695d50
+signature: 1311c0e5022db2f7b2786afe956465e0cb1878899580bd5e5b2d0f7582db974ad3bafe284923f41400202e6936d5732fca7fbad345321e57d1b31bdb39541963
+Signature verification OK.
+
+padding
+32640
+32768
+0+1 records in
+1+0 records out
+32640 bytes (33 kB) copied, 0,00010698 s, 305 MB/s
+public_key: 50e67b9b0f4d77bf09b4dce976a7956b87a126dba21d059bbdb1e6ababdac36dfa0946f52609fe8cead853ae72aa7cf7e20142946bb8ddebc56dfa44b60d4ea3
+file size: 32640
+hash: aaf14cdce5deb1909d2bff233e1d162615d45ec5a227b98b09da84e684bf528e
+signature: 6a38c38f1c38be91b5c1824d24ee16f6b0e73dea2ae9b491021ce63fb3b11bb3b64397affda939ca21027327c29eb1bbb56826c352ef458667a3bcb8f23e1626
+Signature verification OK.
+
+```
+
+The resulting firmware image will be at **firmware.hex**. It will include all VM images.
+Write it to flash and reboot.
+
+The hypervisor will will compute a hash and verify the corresponding signature for each VM:
+
+```
+===========================================================
+prplSecureBoot v0.1.0 [Mar 23 2017, 09:37:11]
+
+Copyright (c) 2017, prpl Foundation
+===========================================================
+prplSecureBoot Firmware Header:
+Header version:          0x01
+Flash start address:     0x9d000000
+Execution address:       0x9d001000
+Firmware start address:  0x9d0001f0
+Firmware length:         0x7e10 (32272)
+Firmware hash:           b4d7a9f202f74450e872918801142504c02409f33fa51968453c309d21535508 (32)
+Firmware signature:      4447c0fbae615785232670ff59d73f64d1b182d8b0a7d17e7e876e46b06bc1da73927f8005d1d26fca67fab3e910d7f0b303362f8515b6601263c5a0e883ca6135c0a38453b2c236808d4cff95c7e3c75dcdae5bbffd8b374ad16759acb568b68ed81917cceff621855acc83c9d52b2460f8fe084c10c36ec14777ed84bc1ebd2e1cb9cb7ce7565dc4f141caa57b94d735cf840f8990b12f1ed2be5217692d3bd8d0d3c7175e1187b61a04a2eb74e9490f55f69f3c05dfe600d4b9ce3a5f5a5689bd051be524a7748876d161c7fa1e297c6c6afe3c34dde9f10dbc5dd827d6cd855a23456697658bf702c3e23d74e505b9995c30678a01da8ff9363b5e82b4a5 (256)
+Verifying hash integrity... OK.
+Verifying signature authenticity... OK.
+Starting firmware...
+
+===========================================================
+prplHypervsior v0.11.102 (gcaf7511) [Jul 11 2017, 10:13:58]
+Copyright (c) 2016, prpl Foundation
+===========================================================
+CPU Core:      M5150
+Board:         Microchip Starter Kit
+System Clock:  200MHz
+Heap Size:     29Kbytes
+Scheduler:     10ms
+Guest Tick:    1ms
+VMs:           3
+
+Verifying virtual machines.
+Number of VMs: 3
+===========================================================
+VM ID: 0
+VM name: ping
+VM start address: 0x9d008000
+VM length:        0x7f80 (32640)
+VM hash:          ea4a04019b0bafd55054ae9ba54becb511993ebcb16c9e6d3a889c78ad3c1ed9
+VM signature:     9a33e2fcba77f05cb5082e75fac1e3240c5bfdf7fbbb840c948841af695744743dce220e620eec7a61a0c4fb36f02f54c2f50f791048a79f62a5324950f0a135
+Verifying signature authenticity for VM 0 ... OK.
+
+===========================================================
+VM ID: 1
+VM name: pong
+VM start address: 0x9d010000
+VM length:        0x7f80 (32640)
+VM hash:          76a1cdd7e0fd1de681c39b33c858cd92ec607631404cbbb9a3bb1bc705695d50
+VM signature:     1311c0e5022db2f7b2786afe956465e0cb1878899580bd5e5b2d0f7582db974ad3bafe284923f41400202e6936d5732fca7fbad345321e57d1b31bdb39541963
+Verifying signature authenticity for VM 1 ... OK.
+
+===========================================================
+VM ID: 2
+VM name: blink
+VM start address: 0x9d018000
+VM length:        0x7f80 (32640)
+VM hash:          aaf14cdce5deb1909d2bff233e1d162615d45ec5a227b98b09da84e684bf528e
+VM signature:     6a38c38f1c38be91b5c1824d24ee16f6b0e73dea2ae9b491021ce63fb3b11bb3b64397affda939ca21027327c29eb1bbb56826c352ef458667a3bcb8f23e1626
+Verifying signature authenticity for VM 2 ... OK.
+
+
+Initializing Virtual Machines.
+Configuring ping VM starting at 0x80008000 RAM address.
+Configuring pong VM starting at 0x80010000 RAM address.
+Configuring blink VM starting at 0x80018000 RAM address.
+PIC32mz in Vectored Interrupt Mode.
+Inter-VM communication hypercalls registered.
+Interrupt redirect driver registered.
+Initializing USB device in Host mode.
+USB interrupt vector at 0x220
+Software reset interrupt (SW1) registered at offset 0x240.
+Device mapping hypercalls registered.
+WARNING: 
+Ethernet PHY at 0
+Ethernet interface en0: interrupt 153, MAC address d8:80:39:75:a6:1a
+Ethernet device is a SMSC LAN8740A
+CP0 Timer interrupt registered at 0x260.
+Starting hypervisor execution.
+
+Blink red LED! Total of 0 timer ticks.
+Blink red LED! Total of 335 timer ticks.
+Blink red LED! Total of 670 timer ticks.^C
+...
+```
+
+The hypervisor will only start if successfully verified. Otherwise, the board will remain in halt state
+and a red LED (LED1) will be turned on, as showed in image bellow.
+
+![Boot verification failed](http://marceloneves.net/public/pic32mz_starter_kit-small.jpg)
