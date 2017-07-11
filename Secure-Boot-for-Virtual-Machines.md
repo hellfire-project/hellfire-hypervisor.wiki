@@ -80,23 +80,6 @@ The hypervisor will will compute a hash and verify the corresponding signature f
 
 ```
 ===========================================================
-prplSecureBoot v0.1.0 [Mar 23 2017, 09:37:11]
-
-Copyright (c) 2017, prpl Foundation
-===========================================================
-prplSecureBoot Firmware Header:
-Header version:          0x01
-Flash start address:     0x9d000000
-Execution address:       0x9d001000
-Firmware start address:  0x9d0001f0
-Firmware length:         0x7e10 (32272)
-Firmware hash:           b4d7a9f202f74450e872918801142504c02409f33fa51968453c309d21535508 (32)
-Firmware signature:      4447c0fbae615785232670ff59d73f64d1b182d8b0a7d17e7e876e46b06bc1da73927f8005d1d26fca67fab3e910d7f0b303362f8515b6601263c5a0e883ca6135c0a38453b2c236808d4cff95c7e3c75dcdae5bbffd8b374ad16759acb568b68ed81917cceff621855acc83c9d52b2460f8fe084c10c36ec14777ed84bc1ebd2e1cb9cb7ce7565dc4f141caa57b94d735cf840f8990b12f1ed2be5217692d3bd8d0d3c7175e1187b61a04a2eb74e9490f55f69f3c05dfe600d4b9ce3a5f5a5689bd051be524a7748876d161c7fa1e297c6c6afe3c34dde9f10dbc5dd827d6cd855a23456697658bf702c3e23d74e505b9995c30678a01da8ff9363b5e82b4a5 (256)
-Verifying hash integrity... OK.
-Verifying signature authenticity... OK.
-Starting firmware...
-
-===========================================================
 prplHypervsior v0.11.102 (gcaf7511) [Jul 11 2017, 10:13:58]
 Copyright (c) 2016, prpl Foundation
 ===========================================================
@@ -180,8 +163,3 @@ hash: 18047514d4ad0c0393ca201be1ea1084e2a3aaf5f3a5da024812cb2a6ab6981a
 signature: 2bdf93dae336ce6c193ef7c37f35f535e79780806475e51faf6ce501c228a9d821d38d1baa19fc4ad30f9ddd6bf54ef4568779fb272bc611763737abd31321c6
 Signature verification OK.
 ```
- 
-
-
-
-
