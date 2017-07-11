@@ -18,6 +18,7 @@ git checkout secure-boot-vm
 
 First, generate the pair of keys. In this version, we only support the algorithm ecdsa-p256. For example:
 ```
+cd prpl-hypervisor/scripts
 ./vmsectool.py keygen -t ecdsa-p256 
 private_key: 7a2c97b9c73ad81d5e3d5b6bc6c953630398118c9ca742ad257c2a2f36fef13a
 public_key: 6306b69303c3c5961b5395b6ad5f7d9ccc46b0083d9ddf30a9c74ec1e0c7a04c1c5a7084b1f2e37310c119e60f92725f8ec04126ec2ae89d40cd3e4c583ec5ab
@@ -28,7 +29,7 @@ File ./public_key.txt was sucessfully generated.
 ## Building a hypervsior with with signed VM images
 
 ```
-cd platform/pic32mz_starter_kit
+cd prpl-hypervisor/platform/pic32mz_starter_kit
 make
 ...
 ../../scripts/genhex.sh ping pong blink 
@@ -70,7 +71,6 @@ file size: 32640
 hash: aaf14cdce5deb1909d2bff233e1d162615d45ec5a227b98b09da84e684bf528e
 signature: 6a38c38f1c38be91b5c1824d24ee16f6b0e73dea2ae9b491021ce63fb3b11bb3b64397affda939ca21027327c29eb1bbb56826c352ef458667a3bcb8f23e1626
 Signature verification OK.
-
 ```
 
 The resulting firmware image will be at **firmware.hex**. It will include all VM images.
