@@ -16,7 +16,18 @@ cd prpl-hypervisor
 git checkout secure-boot-vm
 ```
 
-## Building a bare-metal application with a signed image
+## Generating the pair of keys:
+
+First, generate the pair of keys. In this version, we only support the algorithm ecdsa-p256. For example:
+```
+./vmsectool.py keygen -t ecdsa-p256 
+private_key: 7a2c97b9c73ad81d5e3d5b6bc6c953630398118c9ca742ad257c2a2f36fef13a
+public_key: 6306b69303c3c5961b5395b6ad5f7d9ccc46b0083d9ddf30a9c74ec1e0c7a04c1c5a7084b1f2e37310c119e60f92725f8ec04126ec2ae89d40cd3e4c583ec5ab
+File ./private_key.txt was sucessfully generated.
+File ./public_key.txt was sucessfully generated.
+```
+
+## Building a hypervsior with with signed VM images
 
 ```
 cd platform/pic32mz_starter_kit
