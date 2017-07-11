@@ -145,8 +145,7 @@ Blink red LED! Total of 670 timer ticks.^C
 ...
 ```
 
-The hypervisor will only start if successfully verified. Otherwise, the board will remain in halt state
-and a red LED (LED1) will be turned on, as showed in image bellow.
+The hypervisor will only start VMs if all of them have been successfully verified. Otherwise, the hypervisor will abort execution and a red LED (LED1) will be turned on, as showed in image bellow.
 
 ![Boot verification failed](http://marceloneves.net/public/pic32mz_starter_kit-small.jpg)
 
