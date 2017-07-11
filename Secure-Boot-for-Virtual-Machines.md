@@ -149,6 +149,44 @@ The hypervisor will only start VMs if all of them have been successfully verifie
 
 ![Boot verification failed](http://marceloneves.net/public/pic32mz_starter_kit-small.jpg)
 
+Exemplo of output for a validation error:
+```
+===========================================================
+prplHypervsior v0.11.102 (gcaf7511) [Jul 11 2017, 10:13:58]
+Copyright (c) 2016, prpl Foundation
+===========================================================
+CPU Core:      M5150
+Board:         Microchip Starter Kit
+System Clock:  200MHz
+Heap Size:     29Kbytes
+Scheduler:     10ms
+Guest Tick:    1ms
+VMs:           3
+
+Verifying virtual machines.
+Number of VMs: 3
+===========================================================
+VM ID: 0
+VM name: ping
+VM start address: 0x9d008000
+VM length:        0x7f80 (32640)
+VM hash:          ea4a04019b0bafd55054ae9ba54becb511993ebcb16c9e6d3a889c78ad3c1ed9
+VM signature:     8cc58d8d71d13a24f2c2ac7632fa4a9954c8eb3dff96d995b8d1d2cc26ab49f9d1fd93a12e081091f54910d527b5cdd65c88a4455b8a53ec523934ab35ed495b
+Verifying signature authenticity for VM 0 ... OK.
+
+===========================================================
+VM ID: 1
+VM name: pong
+VM start address: 0x9d010000
+VM length:        0x7f80 (32640)
+VM hash:          fd4b19da3929aa822e183f214b2380fd02e1d4bbbd5435f318b02da47763d992
+VM signature:     97252e411f2e4d54dc753d8e9a0adb894db3c798f037e379c3e9378c84d6992f96a9bf94290c2f42df36289fea34fbf8da7bf5f00c8f74498ddc5007b099844f
+Verifying signature authenticity for VM 1 ... failed.
+
+CRITICAL: Virtual machines validation error.
+Reset button (sw1) pressed. Performing software reset.
+```
+
 ## Signing virtual machine images individually
 
 In the example about, the makefile automatically sign all VMs using the same private key. However, it is possible to sign each VM individually using different keys. This is specially useful when combining VM from different developer/vendors. For example:
