@@ -149,7 +149,7 @@ The hypervisor will only start VMs if all of them have been successfully verifie
 
 ![Boot verification failed](http://marceloneves.net/public/pic32mz_starter_kit-small.jpg)
 
-Exemplo of output for a validation error:
+Example of output for a validation error:
 ```
 ===========================================================
 prplHypervsior v0.11.102 (gcaf7511) [Jul 11 2017, 10:13:58]
