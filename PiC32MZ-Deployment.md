@@ -2,7 +2,7 @@ Follow the bellow instructions for deployment on PIC32MZ boards.
 
 # Flashing the bootloader
 
-<p align="justify">The prplHypervisor&trade; requires a bootloader to pre-configure and upload the hypervisor's binaries to the board. Thus, use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the hellfire-hypervisor/bin folder. The available bootloaders are: </p>
+<p align="justify">The Hellfire Hypervisor requires a bootloader to pre-configure and upload the hypervisor's binaries to the board. Thus, use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the hellfire-hypervisor/bin folder. The available bootloaders are: </p>
 
 * Microchip_Curiosity_UART.hex (Microchip PIC32MZ Curiosity board);
 * Microchip_Eth_Starter_Kit_UART.hex (Microchip PIC32MZ Embedded Connectivity Starter Kit);
@@ -15,7 +15,7 @@ These bootloaders were generated from the project https://github.com/chipKIT32/P
 **Note**: You only need to flash the bootloader once. 
 
 
-# Compiling the prplHypervisor
+# Compiling the Hellfire Hypervisor
 
 <p align="justify">From the hellfire-hypervisor folder created with <i>git clone</i> command, go to the platform corresponding to your board.  The available platforms (folders) are: </p>
 
@@ -26,7 +26,7 @@ These bootloaders were generated from the project https://github.com/chipKIT32/P
 <p align="justify">In the chosen folder, use the make command to compile the hypervisor with its default configuration, using the MIPS-MTI toolchain. This process will generate the firmware.hex file. This file contains the hypervisor and guests. Example:</p>
 
 ```
-~/prplHypervisor/platform/pic32mz_starter_kit$: make
+~/hellfire-hypervisor/platform/pic32mz_starter_kit$: make
 gcc -o genconf cfg_reader/genconf.c -lconfig
 #execute first and exit in case of errors
 ./genconf samples_cfg/sample-1VM.cfg || (exit 1)
@@ -85,7 +85,7 @@ CONFIG_INTERRUPT_REDIRECT_DRV = yes
 Expected *make load* command output.
 
 ```
-~/prplHypervisor/platform/pic32mz_starter_kit$: make load
+~/hellfire-hypervisor/platform/pic32mz_starter_kit$: make load
 
 stty 115200 raw cs8 -hupcl -parenb -crtscts clocal cread ignpar ignbrk -ixon -ixoff -ixany -brkint -icrnl -imaxbel -opost -onlcr -isig -icanon -iexten -echo -echoe -echok -echoctl -echoke -F /dev/ttyACM0
 

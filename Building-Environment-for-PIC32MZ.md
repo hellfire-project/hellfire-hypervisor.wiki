@@ -16,7 +16,7 @@ Install the git client.
 sudo apt-get install git
 ```
 
-Clone the prplHypervisor&trade; repository.
+Clone the Hellfire Hypervisor repository.
 
 ```bash
 git clone https://github.com/hellfire-project/hellfire-hypervisor

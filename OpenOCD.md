@@ -75,7 +75,7 @@ usb 2-2: Manufacturer: FTDI<br>
 usb 2-2: SerialNumber: FTZ5VTI4<br>
 </blockquote>
 
-<p align="justify">In the prplHypervisor source code, go to the Chipkit Wi-Fire platform folder and open the dp_busblaster.cfg file:</p>
+<p align="justify">In the Hellfire Hypervisor source code, go to the Chipkit Wi-Fire platform folder and open the dp_busblaster.cfg file:</p>
 
 ```
 hellfire-hypervisor/platform/pic32mz_chipkit_Wifire/debug/dp_busblaster.cfg

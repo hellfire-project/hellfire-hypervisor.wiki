@@ -1,6 +1,6 @@
 Follow the bellow instructions for deployment on Baikal-T1 boards.
 
-# Compiling the prplHypervisor
+# Compiling the Hellfire Hypervisor
 
 <p align="justify">From the hellfire-hypervisor folder created with <i>git clone</i> command, go to the platform corresponding to your board.  The available platform (folder) is: </p>
 
@@ -9,7 +9,7 @@ Follow the bellow instructions for deployment on Baikal-T1 boards.
 <p align="justify">In the chosen folder, use the <i>make</i> command to compile the hypervisor with its default configuration, using the MIPS-MTI toolchain. This process will generate the firmware.bin file. This file contains the hypervisor and bare-metal guests. Example:</p>
 
 ```
-~/prplHypervisor/platform/baikal_t1_board$: make
+~/hellfire-hypervisor/platform/baikal_t1_board$: make
 gcc -DBAIKAL_T1 -o genconf ../cfg_reader/genconf.c -lconfig
 #execute first and exit in case of errors
 ./genconf cfg/sample-ping-pong.cfg baikal-t1 || (exit 1)

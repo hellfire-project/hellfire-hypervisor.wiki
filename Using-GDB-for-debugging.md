@@ -1,4 +1,4 @@
-<p align="justify">Using GDB (<a href=https://www.sourceware.org/gdb/>The GNU Project Debugger</a>) you can stop and look inside of one or multiple guests. This is a quick tutorial on how to use GDB to debug the prplHypervisor and guests with the OpenOCD and BB probe. First, make sure that the <a href=https://github.com/hellfire-project/hellfire-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board> BB probe is connected to your board</a>  and that you have installed the <a href=https://github.com/hellfire-project/hellfire-hypervisor/wiki/OpenOCD> correct version of OpenOCD </a>on your host machine.</p>
+<p align="justify">Using GDB (<a href=https://www.sourceware.org/gdb/>The GNU Project Debugger</a>) you can stop and look inside of one or multiple guests. This is a quick tutorial on how to use GDB to debug the Hellfire Hypervisor and guests with the OpenOCD and BB probe. First, make sure that the <a href=https://github.com/hellfire-project/hellfire-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board> BB probe is connected to your board</a>  and that you have installed the <a href=https://github.com/hellfire-project/hellfire-hypervisor/wiki/OpenOCD> correct version of OpenOCD </a>on your host machine.</p>
 
 ## Running OpenOCD and GDB
 
@@ -51,7 +51,7 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 
 ## Setting Breakpoints
 
-<p align="justify">Up to this point, we haven’t loaded any symbol files (.elf) in the GDB. The prplHypervisor and each guest correspond to a different .elf file. Because all of these files have the same base virtual address, it is not possible to load them at the same time. To choose breakpoints before loading the symbol file you can look at the .lst files generated during the compilation. Now, let’s set your first breakpoint.
+<p align="justify">Up to this point, we haven’t loaded any symbol files (.elf) in the GDB. The Hellfire Hypervisor and each guest correspond to a different .elf file. Because all of these files have the same base virtual address, it is not possible to load them at the same time. To choose breakpoints before loading the symbol file you can look at the .lst files generated during the compilation. Now, let’s set your first breakpoint.
 </p>
 
 <p align="justify"><b>Step 1.</b>  Go to the folder of each bare metal application and open the corresponding .lst file.</p>

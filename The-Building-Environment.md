@@ -1,4 +1,4 @@
-<p align="justify"> Before compiling the prplHypervisor&trade; for the first time, you need to setup a building environment on your host machine. An install script will automatize the most of the steps. Around 900MB will be downloaded. </p>
+<p align="justify"> Before compiling the Hellfire Hypervisor for the first time, you need to setup a building environment on your host machine. An install script will automatize the most of the steps. Around 900MB will be downloaded. </p>
 
 # Prerequisites
 

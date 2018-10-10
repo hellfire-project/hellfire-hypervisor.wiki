@@ -1,8 +1,8 @@
-This section shows how to obtain the prplHypervisor and deploy it on a board. 
+This section shows how to obtain the Hellfire Hypervisor and deploy it on a board. 
 
-# Obtaining the prplHypervisor sources
+# Obtaining the Hellfire Hypervisor sources
 
-If you still don't have a clone fo the prplHypervisor&trade; repository, please, clone the repository and make sure that you are at the master branch:
+If you still don't have a clone fo the Hellfire Hypervisor repository, please, clone the repository and make sure that you are at the master branch:
 
 ```bash
 git clone https://github.com/hellfire-project/hellfire-hypervisor

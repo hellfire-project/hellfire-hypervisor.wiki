@@ -1,4 +1,4 @@
-<p align="justify">To develop new applications, go to the ~/prplHypervisor/bare-metal-apps/apps folder and see the blink, ping, pong and other folders. Each folder contains the implementation of a bare-metal application. These applications became guests during the hypervisor execution. </p>
+<p align="justify">To develop new applications, go to the ~/hellfire-hypervisor/bare-metal-apps/apps folder and see the blink, ping, pong and other folders. Each folder contains the implementation of a bare-metal application. These applications became guests during the hypervisor execution. </p>
 
 <p align="justify">The hypervisor can perform up to 6 bare-metal applications (virtual machines). Each virtual machine has configurable SRAM and FLASH sizes, as demostraded [[here | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Hypervisor-Configuration#description-of-the-virtual-machines-group]]. To compile different bare-metal applications, modify the input configuration file in platform/&ltplatform_directory>/Makefile, as in the following example:</p>
 
@@ -22,7 +22,7 @@ In this case, irq_timer is the interrupt handler.
 
 # Inter-VM Communication
 
-<p align="justify">The prplHypervisor supports Inter-VM communication through message copies from sender to the target VM. The API is simple and consists of the following calls:</p>
+<p align="justify">The Hellfire Hypervisor supports Inter-VM communication through message copies from sender to the target VM. The API is simple and consists of the following calls:</p>
 
 ```
 int32_t ReceiveMessage(uint32_t *source, char* buffer, uint32_t bufsz, uint32_t block);
@@ -42,7 +42,7 @@ uint32_t SendMessage(uint32_t target, char* buffer, uint32_t size);
  
 <p align="justify">If non-blocking receive is desired, use block equal to zero when calling ReceiveMessage(), otherwise, it will block the application until a message is received.</p>
 
-<p align="justify">The application Ping-Pong is an example of inter-VM communication. A message is sent from ping (VM ID 1) to pong (VM ID 2) and back. A cfg file is provided with a configuration sample for inter-VM communication. This cfg file can be found at prplHypervisor/platform/&ltplatform_board>/cfg/ping-pong-sample.cfg. To compile the Ping-Pong example, you need to set the CFG_FILE variable in the Makefile platform  to: </p>
+<p align="justify">The application Ping-Pong is an example of inter-VM communication. A message is sent from ping (VM ID 1) to pong (VM ID 2) and back. A cfg file is provided with a configuration sample for inter-VM communication. This cfg file can be found at hellfire-hypervisor/platform/&ltplatform_board>/cfg/ping-pong-sample.cfg. To compile the Ping-Pong example, you need to set the CFG_FILE variable in the Makefile platform  to: </p>
 
 ```
 #Input CFG file for VMs configuration
@@ -96,7 +96,7 @@ int32_t serial_select(uint32_t serial_number);
 Verify the available UART ports in your platform in the following file:
 
 ```
-prplHypervisor/bare-metal-app/platform/<especific platform directory>/include/uart.h
+hellfire-hypervisor/bare-metal-app/platform/<especific platform directory>/include/uart.h
 ```
 
 # Virtualized I/O

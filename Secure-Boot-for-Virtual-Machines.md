@@ -1,7 +1,7 @@
 
 This page describes how to build a hypervisor that verifies signed virtual machines. For now, we have been tested it only on the Microchip PIC32MZ Starter Kit board, but it should work with other platforms as well.
 
-## Obtaining the prplHypervisor source code
+## Obtaining the Hellfire Hypervisor source code
 
 ```
 git clone https://github.com/hellfire-project/hellfire-hypervisor
