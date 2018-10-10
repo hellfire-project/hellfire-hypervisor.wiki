@@ -2,7 +2,7 @@ Follow the bellow instructions for deployment on Baikal-T1 boards.
 
 # Compiling the prplHypervisor
 
-<p align="justify">From the prpl-hypervisor folder created with <i>git clone</i> command, go to the platform corresponding to your board.  The available platform (folder) is: </p>
+<p align="justify">From the hellfire-hypervisor folder created with <i>git clone</i> command, go to the platform corresponding to your board.  The available platform (folder) is: </p>
 
 * platform/baikal_t1_board;
 
@@ -26,7 +26,7 @@ mipsel-unknown-linux-gnu-gcc -DCPU_ID="P5600" -DCPU_ARCH="Baikal-T1 board." -DCP
 mipsel-unknown-linux-gnu-size ../../apps/pong/pong.elf
    text	   data	    bss	    dec	    hex	filename
   15396	     16	   3472	  18884	   49c4	../../apps/pong/pong.elf
-make[1]: Leaving directory '/home/sumatra/hyper/prpl-hypervisor/bare-metal-apps/platform/baikal_t1_board'
+make[1]: Leaving directory '/home/sumatra/hyper/hellfire-hypervisor/bare-metal-apps/platform/baikal_t1_board'
 0+1 registros de entrada
 1+0 registros de saída
 65536 bytes (66 kB, 64 KiB) copied, 0,000231322 s, 283 MB/s

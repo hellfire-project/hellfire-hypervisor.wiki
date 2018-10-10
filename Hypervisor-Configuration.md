@@ -1,5 +1,5 @@
 <p align="justify"> 
-The prplHypervisor&trade; is configured through text files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The prpl-hypervisor/platform/<platform_board>/cfg folder has some configuration file samples. The cfg files are organized in two main groups: <b>system</b> and <b>virtual_machines</b>. The system group contains system-wide configurations, while the virtual_machines group contains the configurations of each VM. The properties of each group are specified below. </p>
+The prplHypervisor&trade; is configured through text files (cfg). During the compilation, the cfg file is read and interpreted to generate the config.h header in the platform folder. The hellfire-hypervisor/platform/<platform_board>/cfg folder has some configuration file samples. The cfg files are organized in two main groups: <b>system</b> and <b>virtual_machines</b>. The system group contains system-wide configurations, while the virtual_machines group contains the configurations of each VM. The properties of each group are specified below. </p>
 
 # Description of the System Group
 

@@ -2,7 +2,7 @@ Follow the bellow instructions for deployment on PIC32MZ boards.
 
 # Flashing the bootloader
 
-<p align="justify">The prplHypervisor&trade; requires a bootloader to pre-configure and upload the hypervisor's binaries to the board. Thus, use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the prpl-hypervisor/bin folder. The available bootloaders are: </p>
+<p align="justify">The prplHypervisor&trade; requires a bootloader to pre-configure and upload the hypervisor's binaries to the board. Thus, use the MPLABX IPE to flash the corresponding bootloader to your board. The bootloader can be found in the hellfire-hypervisor/bin folder. The available bootloaders are: </p>
 
 * Microchip_Curiosity_UART.hex (Microchip PIC32MZ Curiosity board);
 * Microchip_Eth_Starter_Kit_UART.hex (Microchip PIC32MZ Embedded Connectivity Starter Kit);
@@ -17,7 +17,7 @@ These bootloaders were generated from the project https://github.com/chipKIT32/P
 
 # Compiling the prplHypervisor
 
-<p align="justify">From the prpl-hypervisor folder created with <i>git clone</i> command, go to the platform corresponding to your board.  The available platforms (folders) are: </p>
+<p align="justify">From the hellfire-hypervisor folder created with <i>git clone</i> command, go to the platform corresponding to your board.  The available platforms (folders) are: </p>
 
 * platform/pic32mz_starter_kit;
 * platform/pic32mz_chipkit_Wifire, and;
@@ -44,7 +44,7 @@ mips-mti-elf-gcc -EL -O2 -mtune=m14k -mips32r2 -Wa,-mvirt -mno-check-zero-divisi
 mips-mti-elf-size blink.elf
   text    data     bss     dec     hex filename
  12248      16    1424   13688    3578 blink.elf
-make[1]: Saindo do diretório `/home/moratelli/hyper/prpl-hypervisor/bare-metal-apps/apps/blink'
+make[1]: Saindo do diretório `/home/moratelli/hyper/hellfire-hypervisor/bare-metal-apps/apps/blink'
 ../../scripts/genhex.sh blink
 0+1 registros de entrada
 1+0 registros de saída

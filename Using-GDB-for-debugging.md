@@ -7,21 +7,21 @@
 <p align="justify"><b>Step 1</b>. Compile and load the ping-pong example. Go to the Chipkit Wi-Fire platform folder and make sure that you have the CFG_FILE as cfg/sample-ping-pong.cfg. Then, perform <i>make</i> and <i>make load</i> commands.</p> 
 
 ```
-~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ make && make load 
+~/hellfire-hypervisor/platform/pic32mz_chipkit_Wifire/$ make && make load 
 ```
 
 
 <p align="justify"><b>Step 2</b>. From the Chipkit Wi-Fire platform folder execute the openOCD.</p>
 
 ```
-~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ sudo openocd -f debug/dp_busblaster.cfg -f debug/wifire.cfg -c "init"
+~/hellfire-hypervisor/platform/pic32mz_chipkit_Wifire/$ sudo openocd -f debug/dp_busblaster.cfg -f debug/wifire.cfg -c "init"
 ```
 
 
 <p align="justify"><b>Step 3</b>. In another terminal, but still in the Chipkit Wi-Fire platform folder, run the GDB using the gdbinit file as a parameter.</p>
 
 ```
-~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
+~/hellfire-hypervisor/platform/pic32mz_chipkit_Wifire/$ mips-mti-elf-gdb -x debug/gdbinit
 ```
 
 <p align="justify">Now you should see the GDB console as shown below. You can use GDB in the same way as you would in in any other situation, for example, executing step by step, reading/writing the variable, etc. The only difference is that every breakpoint you configure must be associated with a guest ID to make sure that the target will stop at the correct guest. Otherwise, the target may stop when it gets to any guest, or even the hypervisor, because they all execute the same virtual address.</p>
@@ -57,8 +57,8 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 <p align="justify"><b>Step 1.</b>  Go to the folder of each bare metal application and open the corresponding .lst file.</p>
 
 ```
-~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.lst
-~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.lst
+~/hellfire-hypervisor/bare-metal-apps/apps/ping/ping.lst
+~/hellfire-hypervisor/bare-metal-apps/apps/pong/pong.lst
 ```
 
 <p align="justify">If you need to check the variable values of the ping and pong applications, you will need to find the address of the main() function of each application. For example, for the ping application look for <i>main</i> in the ping.lst file:</p>
@@ -77,7 +77,7 @@ target halted in MIPS32 mode due to debug-request, pc: 0xbfc00000
 ```
 (gdb) break *0x9d0052a0 if ($guestctl1 & 0x3f) == 1
 (gdb) command
-file ~/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
+file ~/hellfire-hypervisor/bare-metal-apps/apps/ping/ping.elf
 mon target guest_offset 0x8000
 end
 ```
@@ -102,7 +102,7 @@ end
 ```
 (gdb) break *0x9d00584c if ($guestctl1 & 0x3f) == 2
 (gdb) command
-file ~/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
+file ~/hellfire-hypervisor/bare-metal-apps/apps/pong/pong.elf
 mon target guest_offset 0x10000
 end
 ```
@@ -116,11 +116,11 @@ Use the *info break* GDB command to check your breakpoints:
 Num     Type           Disp Enb Address    What
 1       breakpoint     keep y   0x9d0055b0 
 	stop only if ($guestctl1 & 0x3f) == 1
-        file ~/hyper/prpl-hypervisor/bare-metal-apps/apps/ping/ping.elf
+        file ~/hyper/hellfire-hypervisor/bare-metal-apps/apps/ping/ping.elf
         mon target guest_offset 0x8000
 2       breakpoint     keep y   0x9d00584c 
 	stop only if ($guestctl1 & 0x3f) == 2
-        file ~/hyper/prpl-hypervisor/bare-metal-apps/apps/pong/pong.elf
+        file ~/hyper/hellfire-hypervisor/bare-metal-apps/apps/pong/pong.elf
         mon target guest_offset 0x10000
 ```
 
@@ -182,7 +182,7 @@ $2 = 64
 <p align="justify">To workaround this limitation, use the <i>mon target guest_offset</i> command to set a memory offset to the guest's RAM. You can see the memory base address for a virtual machine by looking at the <i>ram_base</i> variable in the following file: </p>
 
 ```
-~/prpl-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
+~/hellfire-hypervisor/platform/pic32mz_chipkit_Wifire/include/config.h
 ```
 
 <p align="justify">The RAM start address is 0x80000000. Thus, if the guest's <i>ram_base</i> is 0x80008000 then the offset is 0x80008000 - 0x80000000 = 0x8000. In this case, to check the variable values using GDB  you must apply the following command:</p>

@@ -8,7 +8,7 @@ If you still don't have a clone fo the prplHypervisor&trade; repository, please,
 git clone https://github.com/hellfire-project/hellfire-hypervisor
 ```
 
-The prpl-hypervisor folder should be created. In that folder, checkout the master branch. 
+The hellfire-hypervisor folder should be created. In that folder, checkout the master branch. 
 
 ```bash
 git checkout master

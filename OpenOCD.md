@@ -78,7 +78,7 @@ usb 2-2: SerialNumber: FTZ5VTI4<br>
 <p align="justify">In the prplHypervisor source code, go to the Chipkit Wi-Fire platform folder and open the dp_busblaster.cfg file:</p>
 
 ```
-prpl-hypervisor/platform/pic32mz_chipkit_Wifire/debug/dp_busblaster.cfg
+hellfire-hypervisor/platform/pic32mz_chipkit_Wifire/debug/dp_busblaster.cfg
 ```
 
 <p align="justify">Make sure that the ftdi_device_desc property corresponds to the Product number from your system’s log. Additionally, the ftdi_vid_pid must correspond to the idVendor and idProduct. Otherwise, OpenOCD will not detect the BB probe. </p>
@@ -90,7 +90,7 @@ Now, execute OpenOCD with root privileges.
  sudo openocd -f debug/dp_busblaster.cfg -f debug/wifire.cfg -c "init"
 ```
 
-**Note**: You should be at the *prpl-hypervisor/platform/pic32mz_chipkit_Wifire* folder.
+**Note**: You should be at the *hellfire-hypervisor/platform/pic32mz_chipkit_Wifire* folder.
 
 As a result, you should see the following output from OpenOCD:
 
