@@ -13,7 +13,7 @@
 <table>
   <tbody>
     <tr>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire.jpg" width="500"></td><br>
+      <td align="center"><img src="https://github.com/hellfire-project/hellfire-hypervisor/blob/master/doc/images/chipkit-wifire.jpg" width="500"></td><br>
     </tr>
     <tr>
       <td align="center"><b>Figure 1.</b> EJTAG Adapter Board</td>
@@ -24,7 +24,7 @@
 <table>
   <tbody>
     <tr>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/chipkit-wifire-top.jpg" width="500" ></td>
+      <td align="center"><img src="https://github.com/hellfire-project/hellfire-hypervisor/blob/master/doc/images/chipkit-wifire-top.jpg" width="500" ></td>
     </tr>
     <tr>
       <td align="center"><b>Figure 2.</b> Flying lead connections on the Wi-FIRE board</td>

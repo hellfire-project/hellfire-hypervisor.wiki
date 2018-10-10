@@ -7,7 +7,7 @@
 <table>
   <tbody>
     <tr>
-      <td align="center"><img src="https://github.com/prplfoundation/prpl-hypervisor/blob/master/doc/images/gdb_bb.jpg" width="800"></td><br>
+      <td align="center"><img src="https://github.com/hellfire-project/hellfire-hypervisor/blob/master/doc/images/gdb_bb.jpg" width="800"></td><br>
     </tr>
     <tr>
       <td align="center">Block diagram of the prplHypervisor debugging scheme.</td>
@@ -15,6 +15,6 @@
   </tbody>
 </table>
 
-1. [[ Connecting a Bus Blaster probe to a Digilente Chipkit Wi Fire board | https://github.com/prplfoundation/prpl-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board ]]
-2. [[Installing OpenOCD | https://github.com/prplfoundation/prpl-hypervisor/wiki/OpenOCD]]
-3. [[Using GDB for debugging | https://github.com/prplfoundation/prpl-hypervisor/wiki/Using-GDB-for-debugging]]
+1. [[ Connecting a Bus Blaster probe to a Digilente Chipkit Wi Fire board | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Connecting-a-Bus-Blaster-probe-to-a-Digilente-Chipkit-Wi-Fire-board ]]
+2. [[Installing OpenOCD | https://github.com/hellfire-project/hellfire-hypervisor/wiki/OpenOCD]]
+3. [[Using GDB for debugging | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Using-GDB-for-debugging]]

@@ -5,7 +5,7 @@ This section shows how to obtain the prplHypervisor and deploy it on a board.
 If you still don't have a clone fo the prplHypervisor&trade; repository, please, clone the repository and make sure that you are at the master branch:
 
 ```bash
-git clone https://github.com/prplfoundation/prpl-hypervisor
+git clone https://github.com/hellfire-project/hellfire-hypervisor
 ```
 
 The prpl-hypervisor folder should be created. In that folder, checkout the master branch. 
@@ -16,5 +16,5 @@ git checkout master
 
 Now, follow specific instructions for your target:
 
-1. [[PIC32MZ platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/PiC32MZ-Deployment]]
-2. [[Baikal-T1 platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/Baikal-T1-Deployment]]
+1. [[PIC32MZ platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/PiC32MZ-Deployment]]
+2. [[Baikal-T1 platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Baikal-T1-Deployment]]

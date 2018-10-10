@@ -7,7 +7,7 @@ Follow the bellow instructions to configure the building environment for PIC32MZ
 
 # Running The Install Script
 
-**Note**: The installation script supports only 64-bit systems. If you are running a Linux 32-bit you need to install the required tools manually, see [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+**Note**: The installation script supports only 64-bit systems. If you are running a Linux 32-bit you need to install the required tools manually, see [[here | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
 
 
 Install the git client.
@@ -19,7 +19,7 @@ sudo apt-get install git
 Clone the prplHypervisor&trade; repository.
 
 ```bash
-git clone https://github.com/prplfoundation/prpl-hypervisor
+git clone https://github.com/hellfire-project/hellfire-hypervisor
 ```
 
 <p align="justify">The git clone command will create a prpl-hypervisor folder. Now, you can perform the install-tools.sh script. This script will download and install the packages and tools needed to compile the prpl-hypervisor. You can find the install-tools.sh script in the <i>prpl-hypervisor/bin</i> folder.</p>
@@ -31,5 +31,5 @@ sudo prpl-hypervisor/bin/install-tools-pic32mz.sh
 
 Follow the instruction on the screen. You will need to restart your computer after the installation.
 
-If you have any problem with the *install-tools.sh* script, please, install the tools and packages manually following the steps [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
+If you have any problem with the *install-tools.sh* script, please, install the tools and packages manually following the steps [[here | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Configuring-The-Building-Environment-Manually]].
 

@@ -23,6 +23,6 @@
 
 Choose your platform:
 
-* [[PIC32MZ platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/Building-Environment-for-PIC32MZ]]
-* [[Baikal-T1 platform | https://github.com/prplfoundation/prpl-hypervisor/wiki/Building-Environment-for-Baikal]]
+* [[PIC32MZ platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Building-Environment-for-PIC32MZ]]
+* [[Baikal-T1 platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Building-Environment-for-Baikal]]
 

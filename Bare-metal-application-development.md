@@ -1,18 +1,18 @@
 <p align="justify">To develop new applications, go to the ~/prplHypervisor/bare-metal-apps/apps folder and see the blink, ping, pong and other folders. Each folder contains the implementation of a bare-metal application. These applications became guests during the hypervisor execution. </p>
 
-<p align="justify">The hypervisor can perform up to 6 bare-metal applications (virtual machines). Each virtual machine has configurable SRAM and FLASH sizes, as demostraded [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration#description-of-the-virtual-machines-group]]. To compile different bare-metal applications, modify the input configuration file in platform/&ltplatform_directory>/Makefile, as in the following example:</p>
+<p align="justify">The hypervisor can perform up to 6 bare-metal applications (virtual machines). Each virtual machine has configurable SRAM and FLASH sizes, as demostraded [[here | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Hypervisor-Configuration#description-of-the-virtual-machines-group]]. To compile different bare-metal applications, modify the input configuration file in platform/&ltplatform_directory>/Makefile, as in the following example:</p>
 
 ```
 #Input CFG file for VMs configuration
 CFG_FILE = cfg/sample-1VM.cfg
 ```
 
-<p align="justify">The easiest way to implement a new bare-metal app is to copy the folder of an existing application, for example blink, to a new folder and modify its implementation. Additionally, to compile different applications see the explanation [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration]]. </p>
+<p align="justify">The easiest way to implement a new bare-metal app is to copy the folder of an existing application, for example blink, to a new folder and modify its implementation. Additionally, to compile different applications see the explanation [[here | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Hypervisor-Configuration]]. </p>
 
 
 # Timer
 
-<p align="justify">The hypervisor scheduler quantum can be configured in the scheduler_quantum_ms property (see [[here | https://github.com/prplfoundation/prpl-hypervisor/wiki/Hypervisor-Configuration#system-group-properties-description]]). Thus, each VM will perform for scheduler_quantum_ms milliseconds before it is preempted. During its execution, the guest will receive timer interrupts each millisecond. To handle the timer interrupts, the guest must register an interrupt handler calling:</p>
+<p align="justify">The hypervisor scheduler quantum can be configured in the scheduler_quantum_ms property (see [[here | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Hypervisor-Configuration#system-group-properties-description]]). Thus, each VM will perform for scheduler_quantum_ms milliseconds before it is preempted. During its execution, the guest will receive timer interrupts each millisecond. To handle the timer interrupts, the guest must register an interrupt handler calling:</p>
 
 ```C
 interrupt_register(irq_timer, GUEST_TIMER_INT);

@@ -115,4 +115,4 @@ Info : clock speed 5000 kHz<br>
 Info : JTAG tap: pic32mz.cpu tap/device found: 0x1720e053 (mfg: 0x029 (MicrochipTechnology), part: 0x720e, ver: 0x1)<br>
 </blockquote>
 
-<p align="justify">OpenOCD executes as a system daemon and you need to connect to it using telnet or GDB. See instructions for GDB debugging <a href=https://github.com/prplfoundation/prpl-hypervisor/wiki/Using-GDB-for-debugging>here</a>.
+<p align="justify">OpenOCD executes as a system daemon and you need to connect to it using telnet or GDB. See instructions for GDB debugging <a href=https://github.com/hellfire-project/hellfire-hypervisor/wiki/Using-GDB-for-debugging>here</a>.

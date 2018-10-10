@@ -4,7 +4,7 @@ This page describes how to build a hypervisor that verifies signed virtual machi
 ## Obtaining the prplHypervisor source code
 
 ```
-git clone https://github.com/prplfoundation/prpl-hypervisor
+git clone https://github.com/hellfire-project/hellfire-hypervisor
 ```
 
 The prpl-hypervisor directory should be created. Then, checkout the secure-boot-vm branch. 
