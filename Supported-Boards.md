@@ -33,3 +33,17 @@ Platform boards supported using the P5600 core:
   </tbody>
 </table>
 
+***
+
+For now, only QEMU emulation is supported for RISCV:
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center"><img src="https://github.com/hellfire-project/hellfire-hypervisor/tree/master/doc/images/qemu.jpg" width="200" ></td>
+    </tr>
+    <tr>
+      <td>QEMU virtual platform.</td>
+    </tr>
+  </tbody>
+</table>
