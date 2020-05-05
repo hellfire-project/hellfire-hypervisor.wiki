@@ -18,3 +18,6 @@ Now, follow specific instructions for your target:
 
 1. [[PIC32MZ platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/PiC32MZ-Deployment]]
 2. [[Baikal-T1 platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Baikal-T1-Deployment]]
+3. [[RISCV QEMU platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/RISCV-VIRT-Deployment]]
+
+
