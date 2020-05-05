@@ -25,5 +25,5 @@ Choose your platform:
 
 * [[PIC32MZ platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Building-Environment-for-PIC32MZ]]
 * [[Baikal-T1 platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Building-Environment-for-Baikal]]
-* [[RISCV QEMU platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/Building-Environment-for-Baikal]]
+* [[RISCV QEMU platform | https://github.com/hellfire-project/hellfire-hypervisor/wiki/The-Building-Environment-for-RISCV-on-QEMU]]
 
