@@ -14,7 +14,7 @@ Clone the Hellfire Hypervisor repository.
 git clone https://github.com/hellfire-project/hellfire-hypervisor
 ```
 
-<p align="justify">The git clone command will create a hellfire-hypervisor folder. Now, you can perform the install-tools-qemu.sh script. This script will download and install the packages and tools needed to compile the hellfire-hypervisor. You can find it n the <i>hellfire-hypervisor/bin</i> folder.</p>
+<p align="justify">The git clone command will create a hellfire-hypervisor folder. Now, you can perform the install-tools-qemu.sh script. This script will download and compile the packages and tools needed. You can find it in the <i>hellfire-hypervisor/bin</i> folder.</p>
 
 ```
 chmod +x hellfire-hypervisor/bin/install-tools-qemu.sh
