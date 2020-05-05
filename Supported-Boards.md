@@ -40,7 +40,7 @@ For now, only QEMU emulation is supported for RISCV:
 <table>
   <tbody>
     <tr>
-      <td align="center"><img src="https://github.com/hellfire-project/hellfire-hypervisor/tree/master/doc/images/qemu.jpg" width="200" ></td>
+      <td align="center"><img src="https://github.com/hellfire-project/hellfire-hypervisor/blob/master/doc/images/qemu.jpg" width="200" ></td>
     </tr>
     <tr>
       <td>QEMU virtual platform.</td>
