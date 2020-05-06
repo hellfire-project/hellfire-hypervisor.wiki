@@ -18,7 +18,7 @@ git clone https://github.com/hellfire-project/hellfire-hypervisor
 
 ```
 chmod +x hellfire-hypervisor/bin/install-tools-qemu.sh
-sudo hellfire-hypervisor/bin/install-tools-qemu.sh
+hellfire-hypervisor/bin/install-tools-qemu.sh
 ```
 
 You will need to restart your computer after the installation. The compilation can take several hours.
