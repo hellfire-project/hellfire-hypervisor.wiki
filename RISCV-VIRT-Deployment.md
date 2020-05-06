@@ -21,16 +21,6 @@ riscv64-unknown-elf-gcc -DCPU_ID="RISCv 64" -DCPU_ARCH="QEMU VIRT" -DCPU_FREQ=20
         ../../sys/lib/linkedlist.c \
         ../../sys/lib/malloc.c \
         ../../sys/lib/queue.c
-riscv64-unknown-elf-gcc -DCPU_ID="RISCv 64" -DCPU_ARCH="QEMU VIRT" -DCPU_FREQ=20000000 -march=rv64imafdc -Wall -fpie -ffunction-sections -fdata-sections -DRISCV64 -Wno-duplicate-decl-specifier -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast  -g -c -ffreestanding -nostdlib -fomit-frame-pointer  -DCPU_SPEED=200000000 -DHYPVERSION="v0.12.269 (g68eb7f2)" -I../../arch/riscv/qemu-virt/include -I../../arch/riscv/common/include -I../..//platform/include -I../../sys/lib/include -I../../sys/kernel/include -I../../platform/virt/include -I../..//include \
-        ../../sys/kernel/scheduler.c \
-        ../../sys/kernel/vm.c \
-        ../../sys/kernel/driver.c
-riscv64-unknown-elf-gcc -DCPU_ID="RISCv 64" -DCPU_ARCH="QEMU VIRT" -DCPU_FREQ=20000000 -march=rv64imafdc -Wall -fpie -ffunction-sections -fdata-sections -DRISCV64 -Wno-duplicate-decl-specifier -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast  -g -c -ffreestanding -nostdlib -fomit-frame-pointer  -DCPU_SPEED=200000000 -DHYPVERSION="v0.12.269 (g68eb7f2)" -I../../arch/riscv/qemu-virt/include -I../../arch/riscv/common/include -I../..//platform/include -I../../sys/lib/include -I../../sys/kernel/include -I../../platform/virt/include -I../..//include \
-        ../../arch/riscv/common/hal.c \
-        ../../arch/riscv/common/tlb.c \
-        ../../arch/riscv/common/vcpu.c \
-        ../../arch/riscv/common/exception.c \
-        ../../arch/riscv/common/hypercall.c
 
 ...
 
