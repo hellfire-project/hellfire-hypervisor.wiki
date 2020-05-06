@@ -1,5 +1,3 @@
-UNDER CONSTRUCTION!!!
-
 Follow the bellow instructions for deployment on RISCV QEMU platform.
 
 # Compiling the Hellfire Hypervisor
